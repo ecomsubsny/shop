@@ -127,20 +127,16 @@ ul { list-style: none; }
 .card span { flex: 1; display: flex; align-items: center; justify-content: center; text-align: center; font-family: var(--font-head); font-weight: 800; color: var(--navy); line-height: 1.05; padding: 6px 4px 8px; font-size: calc(9.5px + 34px / var(--c)); }
 .cards-lg .card span { font-size: 16px; padding: 8px 4px 12px; }
 
-/* Illustrated card (used where there is no photo yet) */
-.art { position: relative; background: radial-gradient(120% 90% at 50% 110%, rgba(255,255,255,.9), transparent 60%), linear-gradient(135deg, var(--bg1), var(--bg2)); overflow: hidden; }
-.art::before { content: ""; position: absolute; left: 0; right: 0; bottom: 0; height: 22%; background: linear-gradient(180deg, transparent, rgba(255,255,255,.75)); }
+/* Illustrated card (used where there is no photo yet) – styled like the photo cards:
+   cream curtain backdrop, floor, balloon trio with the theme icon printed on the middle balloon */
+.art { position: relative; overflow: hidden;
+  background:
+    radial-gradient(90% 70% at 50% 40%, rgba(255,255,255,.55), transparent 70%),
+    linear-gradient(180deg, transparent 80%, #e6d6c1 80%, #f1e6d6 100%),
+    repeating-linear-gradient(90deg, #f7efe4 0 5px, #ecdfcd 5px 8px, #f9f3ea 8px 13px); }
+.art::after { content: ""; position: absolute; inset: 0; box-shadow: inset 0 0 18px rgba(120, 90, 50, .18); pointer-events: none; }
 .art svg { position: absolute; left: 0; top: 6%; width: 100%; height: 94%; }
-.art i { position: absolute; right: 5%; bottom: 7%; width: 24%; max-width: 30px; aspect-ratio: 1; border-radius: 50%; background: #fff; color: var(--c1); display: grid; place-items: center; font-size: clamp(10px, 1.4vw, 16px); box-shadow: 0 2px 6px rgba(0,0,0,.18); }
-.art[style*="--c1:#f"] i { color: var(--c2); }
-
-/* Smaller sections shown side by side (Seasonal, School, Religious, Accessories) */
-.mini-sections { display: grid; grid-template-columns: 1.25fr 3fr 3fr 3fr; gap: 14px; align-items: start; }
-.mini { display: flex; flex-direction: column; align-items: center; gap: 10px; }
-.mini .cards { width: 100%; }
-.mini .card span { font-size: 12.5px; }
-.mini-sections .mini:first-child .card { flex-basis: 100%; }
-.pill-sm { width: 100%; border-radius: 14px; font-size: 14.5px; padding: 4px 12px; white-space: normal; text-align: center; min-height: 46px; display: flex; align-items: center; justify-content: center; line-height: 1.1; }
+.art i { position: absolute; left: 50%; top: 34.8%; transform: translate(-50%, -50%); color: var(--ic, #fff); font-size: clamp(9px, 1.25vw, 17px); text-shadow: 0 1px 1px rgba(0,0,0,.18); }
 
 /* ----- Pricing ----- */
 .pricing { display: grid; grid-template-columns: 1.15fr 1fr 1.12fr 1.1fr 1.05fr .95fr; gap: 7px; margin-top: 10px; }
@@ -226,7 +222,6 @@ ul { list-style: none; }
   .section-sub { font-size: 13px; }
   .card span { font-size: 15px; }
   .cards-lg .card span { font-size: 18px; }
-  .pill-sm { font-size: 16px; }
   .price-head h3 { font-size: 13.5px; }
   .price-list li { font-size: 13px; }
   .price-list b { font-size: 14.5px; }
@@ -250,12 +245,10 @@ ul { list-style: none; }
   .inquiry { grid-column: 1 / -1; max-width: 560px; justify-self: center; width: 100%; margin: 14px 0 18px; }
   .features-inner { grid-template-columns: repeat(4, 1fr); row-gap: 10px; }
   .feature:nth-child(4) { border-right: 0; }
-  .cards { --c: min(var(--cols, 12), 5); }
+  .cards { --c: min(var(--cols, 12), 6); }
+  .art i { font-size: 2.6vw; }
   .cards-lg { --c: 4; }
   .card span { font-size: 13.5px; }
-  .mini-sections { grid-template-columns: 1fr 3fr; }
-  .mini .cards { --c: var(--cols); }
-  .mini-sections .mini:first-child .card { flex-basis: 60%; }
   .pricing { grid-template-columns: repeat(3, 1fr); }
   .info-grid { grid-template-columns: 1fr 1fr; }
   .info-grid > #faq { grid-column: 1 / -1; }
@@ -283,12 +276,10 @@ ul { list-style: none; }
   .section-head::before, .section-head::after { display: none; }
   .pill { white-space: normal; text-align: center; font-size: 18px; padding: 5px 20px; }
   .section-sub { font-size: 13px; }
-  .cards, .cards-lg, .mini .cards { --c: min(var(--cols, 12), 3); }
+  .cards { --c: min(var(--cols, 12), 3); }
+  .art i { font-size: 5vw; }
   .cards-lg { --c: 2; }
-  .mini-sections { grid-template-columns: 1fr; }
-  .mini-sections .mini:first-child .card { flex-basis: 50%; }
-  .art i { font-size: 15px; }
-  .card span, .mini .card span { font-size: 12.5px; }
+  .card span { font-size: 12.5px; }
   .price-head { min-height: 70px; }
   .pricing { grid-template-columns: 1fr 1fr; }
   .info-grid { grid-template-columns: 1fr; }
