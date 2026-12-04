@@ -120,12 +120,11 @@ ul { list-style: none; }
 /* ----- Cards ----- */
 /* Each card row sets --cols (cards per row) in the HTML; rows with fewer cards are centered. */
 .cards { --gap: 8px; --c: var(--cols, 12); display: flex; flex-wrap: wrap; justify-content: center; gap: var(--gap); }
-.card { flex: 0 0 calc((100% - (var(--c) - 1) * var(--gap)) / var(--c)); min-width: 0; background: #fff; border-radius: 10px; box-shadow: var(--shadow); border: 1px solid #eef0f1; overflow: hidden; display: flex; flex-direction: column; transition: transform .15s, box-shadow .15s; }
+.card { container-type: inline-size; flex: 0 0 calc((100% - (var(--c) - 1) * var(--gap)) / var(--c)); min-width: 0; background: #fff; border-radius: 10px; box-shadow: var(--shadow); border: 1px solid #eef0f1; overflow: hidden; display: flex; flex-direction: column; transition: transform .15s, box-shadow .15s; }
 .card:hover { transform: translateY(-3px); box-shadow: 0 10px 20px rgba(16, 40, 50, .18); }
 .card img, .card .art { width: 100%; aspect-ratio: 72 / 41; object-fit: cover; }
 .cards-lg .card img { aspect-ratio: 120 / 60; }
-.card span { flex: 1; display: flex; align-items: center; justify-content: center; text-align: center; font-family: var(--font-head); font-weight: 800; color: var(--navy); line-height: 1.05; padding: 6px 4px 8px; font-size: calc(9.5px + 34px / var(--c)); }
-.cards-lg .card span { font-size: 16px; padding: 8px 4px 12px; }
+.card span { flex: 1; display: flex; align-items: center; justify-content: center; text-align: center; font-family: var(--font-head); font-weight: 800; color: var(--navy); line-height: 1.12; padding: 8px 4px 10px; font-size: 16px; font-size: clamp(14px, 14cqi, 19px); letter-spacing: .1px; }
 
 /* Illustrated card (used where there is no photo yet) – styled like the photo cards:
    cream curtain backdrop, floor, balloon trio with the theme icon printed on the middle balloon */
@@ -136,7 +135,7 @@ ul { list-style: none; }
     repeating-linear-gradient(90deg, #f7efe4 0 5px, #ecdfcd 5px 8px, #f9f3ea 8px 13px); }
 .art::after { content: ""; position: absolute; inset: 0; box-shadow: inset 0 0 18px rgba(120, 90, 50, .18); pointer-events: none; }
 .art svg { position: absolute; left: 0; top: 6%; width: 100%; height: 94%; }
-.art i { position: absolute; left: 50%; top: 34.8%; transform: translate(-50%, -50%); color: var(--ic, #fff); font-size: clamp(9px, 1.25vw, 17px); text-shadow: 0 1px 1px rgba(0,0,0,.18); }
+.art i { position: absolute; left: 50%; top: 34.8%; transform: translate(-50%, -50%); color: var(--ic, #fff); font-size: 14px; font-size: 13cqi; text-shadow: 0 1px 1px rgba(0,0,0,.18); }
 
 /* ----- Pricing ----- */
 .pricing { display: grid; grid-template-columns: 1.15fr 1fr 1.12fr 1.1fr 1.05fr .95fr; gap: 7px; margin-top: 10px; }
@@ -220,8 +219,6 @@ ul { list-style: none; }
   .hero-desc { font-size: 14.5px; max-width: 360px; }
   .pill { font-size: 22px; }
   .section-sub { font-size: 13px; }
-  .card span { font-size: 15px; }
-  .cards-lg .card span { font-size: 18px; }
   .price-head h3 { font-size: 13.5px; }
   .price-list li { font-size: 13px; }
   .price-list b { font-size: 14.5px; }
@@ -246,9 +243,7 @@ ul { list-style: none; }
   .features-inner { grid-template-columns: repeat(4, 1fr); row-gap: 10px; }
   .feature:nth-child(4) { border-right: 0; }
   .cards { --c: min(var(--cols, 12), 6); }
-  .art i { font-size: 2.6vw; }
   .cards-lg { --c: 4; }
-  .card span { font-size: 13.5px; }
   .pricing { grid-template-columns: repeat(3, 1fr); }
   .info-grid { grid-template-columns: 1fr 1fr; }
   .info-grid > #faq { grid-column: 1 / -1; }
@@ -277,9 +272,7 @@ ul { list-style: none; }
   .pill { white-space: normal; text-align: center; font-size: 18px; padding: 5px 20px; }
   .section-sub { font-size: 13px; }
   .cards { --c: min(var(--cols, 12), 3); }
-  .art i { font-size: 5vw; }
   .cards-lg { --c: 2; }
-  .card span { font-size: 12.5px; }
   .price-head { min-height: 70px; }
   .pricing { grid-template-columns: 1fr 1fr; }
   .info-grid { grid-template-columns: 1fr; }
