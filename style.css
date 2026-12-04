@@ -118,16 +118,29 @@ ul { list-style: none; }
 .section-sub { text-align: center; font-size: 11.5px; color: #222; margin: 3px 0 10px; }
 
 /* ----- Cards ----- */
-.cards { display: grid; gap: 8px; }
-.cards-8 { grid-template-columns: repeat(8, 1fr); }
-.cards-12 { grid-template-columns: repeat(12, 1fr); }
-.card { background: #fff; border-radius: 10px; box-shadow: var(--shadow); border: 1px solid #eef0f1; overflow: hidden; display: flex; flex-direction: column; transition: transform .15s, box-shadow .15s; }
+/* Each card row sets --cols (cards per row) in the HTML; rows with fewer cards are centered. */
+.cards { --gap: 8px; --c: var(--cols, 12); display: flex; flex-wrap: wrap; justify-content: center; gap: var(--gap); }
+.card { flex: 0 0 calc((100% - (var(--c) - 1) * var(--gap)) / var(--c)); min-width: 0; background: #fff; border-radius: 10px; box-shadow: var(--shadow); border: 1px solid #eef0f1; overflow: hidden; display: flex; flex-direction: column; transition: transform .15s, box-shadow .15s; }
 .card:hover { transform: translateY(-3px); box-shadow: 0 10px 20px rgba(16, 40, 50, .18); }
-.card img { width: 100%; aspect-ratio: 120 / 60; object-fit: cover; }
-.cards-12 .card img { aspect-ratio: 72 / 41; }
-.card span { flex: 1; display: flex; align-items: center; justify-content: center; text-align: center; font-family: var(--font-head); font-weight: 800; color: var(--navy); line-height: 1.0; padding: 5px 3px 7px; font-size: 13.5px; }
-.cards-8 .card span { font-size: 16px; padding: 8px 4px 12px; }
-.card span.small { font-size: 11.5px; }
+.card img, .card .art { width: 100%; aspect-ratio: 72 / 41; object-fit: cover; }
+.cards-lg .card img { aspect-ratio: 120 / 60; }
+.card span { flex: 1; display: flex; align-items: center; justify-content: center; text-align: center; font-family: var(--font-head); font-weight: 800; color: var(--navy); line-height: 1.05; padding: 6px 4px 8px; font-size: calc(9.5px + 34px / var(--c)); }
+.cards-lg .card span { font-size: 16px; padding: 8px 4px 12px; }
+
+/* Illustrated card (used where there is no photo yet) */
+.art { position: relative; background: radial-gradient(120% 90% at 50% 110%, rgba(255,255,255,.9), transparent 60%), linear-gradient(135deg, var(--bg1), var(--bg2)); overflow: hidden; }
+.art::before { content: ""; position: absolute; left: 0; right: 0; bottom: 0; height: 22%; background: linear-gradient(180deg, transparent, rgba(255,255,255,.75)); }
+.art svg { position: absolute; left: 0; top: 6%; width: 100%; height: 94%; }
+.art i { position: absolute; right: 5%; bottom: 7%; width: 24%; max-width: 30px; aspect-ratio: 1; border-radius: 50%; background: #fff; color: var(--c1); display: grid; place-items: center; font-size: clamp(10px, 1.4vw, 16px); box-shadow: 0 2px 6px rgba(0,0,0,.18); }
+.art[style*="--c1:#f"] i { color: var(--c2); }
+
+/* Smaller sections shown side by side (Seasonal, School, Religious, Accessories) */
+.mini-sections { display: grid; grid-template-columns: 1.25fr 3fr 3fr 3fr; gap: 14px; align-items: start; }
+.mini { display: flex; flex-direction: column; align-items: center; gap: 10px; }
+.mini .cards { width: 100%; }
+.mini .card span { font-size: 12.5px; }
+.mini-sections .mini:first-child .card { flex-basis: 100%; }
+.pill-sm { width: 100%; border-radius: 14px; font-size: 14.5px; padding: 4px 12px; white-space: normal; text-align: center; min-height: 46px; display: flex; align-items: center; justify-content: center; line-height: 1.1; }
 
 /* ----- Pricing ----- */
 .pricing { display: grid; grid-template-columns: 1.15fr 1fr 1.12fr 1.1fr 1.05fr .95fr; gap: 7px; margin-top: 10px; }
@@ -212,7 +225,8 @@ ul { list-style: none; }
   .pill { font-size: 22px; }
   .section-sub { font-size: 13px; }
   .card span { font-size: 15px; }
-  .cards-8 .card span { font-size: 18px; }
+  .cards-lg .card span { font-size: 18px; }
+  .pill-sm { font-size: 16px; }
   .price-head h3 { font-size: 13.5px; }
   .price-list li { font-size: 13px; }
   .price-list b { font-size: 14.5px; }
@@ -236,8 +250,12 @@ ul { list-style: none; }
   .inquiry { grid-column: 1 / -1; max-width: 560px; justify-self: center; width: 100%; margin: 14px 0 18px; }
   .features-inner { grid-template-columns: repeat(4, 1fr); row-gap: 10px; }
   .feature:nth-child(4) { border-right: 0; }
-  .cards-8 { grid-template-columns: repeat(4, 1fr); }
-  .cards-12 { grid-template-columns: repeat(6, 1fr); }
+  .cards { --c: min(var(--cols, 12), 5); }
+  .cards-lg { --c: 4; }
+  .card span { font-size: 13.5px; }
+  .mini-sections { grid-template-columns: 1fr 3fr; }
+  .mini .cards { --c: var(--cols); }
+  .mini-sections .mini:first-child .card { flex-basis: 60%; }
   .pricing { grid-template-columns: repeat(3, 1fr); }
   .info-grid { grid-template-columns: 1fr 1fr; }
   .info-grid > #faq { grid-column: 1 / -1; }
@@ -265,9 +283,12 @@ ul { list-style: none; }
   .section-head::before, .section-head::after { display: none; }
   .pill { white-space: normal; text-align: center; font-size: 18px; padding: 5px 20px; }
   .section-sub { font-size: 13px; }
-  .cards-8 { grid-template-columns: repeat(2, 1fr); }
-  .cards-12 { grid-template-columns: repeat(3, 1fr); }
-  .card span { font-size: 13px; }
+  .cards, .cards-lg, .mini .cards { --c: min(var(--cols, 12), 3); }
+  .cards-lg { --c: 2; }
+  .mini-sections { grid-template-columns: 1fr; }
+  .mini-sections .mini:first-child .card { flex-basis: 50%; }
+  .art i { font-size: 15px; }
+  .card span, .mini .card span { font-size: 12.5px; }
   .price-head { min-height: 70px; }
   .pricing { grid-template-columns: 1fr 1fr; }
   .info-grid { grid-template-columns: 1fr; }
