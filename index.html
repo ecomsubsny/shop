@@ -75,20 +75,21 @@
 
 <!-- ===== HERO ===== -->
 <section class="hero">
+  <div class="hero-bg" aria-hidden="true"></div>
   <div class="container hero-inner">
     <div class="hero-text">
       <p class="hero-eyebrow">Professional Balloon Delivery &amp; Event Decoration</p>
+      <span class="hero-rule" aria-hidden="true"></span>
       <h1>Balloon Delivery<br>in New York City</h1>
-      <p class="hero-highlight">Make Every Celebration Extraordinary!</p>
-      <p class="hero-desc">Premium balloon delivery, décor, and installations for birthdays, parties, corporate events, and special celebrations across Manhattan and all five NYC boroughs.</p>
+      <p class="hero-desc">Premium balloon delivery, décor, and installations for birthdays, parties, corporate events, and special celebrations across Manhattan and New York City.</p>
       <div class="hero-buttons">
         <a href="#inquiry" class="btn btn-teal"><i class="fa-solid fa-truck-fast"></i> Book a Balloon Service <i class="fa-solid fa-arrow-right"></i></a>
-        <a href="#services" class="btn btn-outline">Our Services</a>
+        <a href="#services" class="btn btn-outline">View Our Services</a>
       </div>
     </div>
 
     <div class="hero-image">
-      <img src="https://images.unsplash.com/photo-1741969494307-55394e3e4071?w=1200&h=860&fit=crop&crop=entropy&auto=format&q=75" alt="Teal, gold and white balloon arch in front of a window overlooking the New York City skyline">
+      <img src="images/hero-arch.jpg" width="760" height="692" alt="Teal, gold and white balloon arch in front of a window overlooking the New York City skyline, with a NYC Celebrations sign">
     </div>
 
     <form class="inquiry" id="inquiry" action="mailto:nycballoonshop@gmail.com" method="post" enctype="text/plain">
@@ -99,14 +100,8 @@
         <label class="field"><i class="fa-solid fa-envelope"></i><input name="email" type="email" placeholder="Email Address *" required></label>
         <label class="field"><i class="fa-solid fa-phone"></i><input name="phone" type="tel" placeholder="Phone Number *" required></label>
         <label class="field"><i class="fa-solid fa-calendar-days"></i><input name="date" type="text" placeholder="Event Date *" onfocus="this.type='date'" required></label>
-        <label class="field"><i class="fa-solid fa-location-dot"></i><input name="zip" type="text" inputmode="numeric" placeholder="Delivery ZIP Code *" required></label>
-        <label class="field"><i class="fa-solid fa-circle-check"></i>
-          <select name="occasion" required>
-            <option value="" disabled selected>Select Occasion *</option>
-            <option>Birthday</option><option>Anniversary</option><option>Wedding / Engagement</option><option>Baby Shower / Gender Reveal</option><option>Graduation</option><option>Corporate Event / Opening</option><option>Holiday</option><option>Seasonal Event</option><option>School / Academic Event</option><option>Religious / Cultural Event</option><option>Other</option>
-          </select>
-        </label>
-        <label class="field field-wide"><i class="fa-solid fa-circle-dot"></i>
+        <label class="field field-wide"><i class="fa-solid fa-location-dot"></i><input name="zip" type="text" inputmode="numeric" placeholder="Delivery ZIP Code *" required></label>
+        <label class="field field-wide"><i class="fa-solid fa-location-dot"></i>
           <select name="service" required>
             <option value="" disabled selected>Select Balloon Service *</option>
             <option>Balloon Delivery</option><option>Balloon Bouquet</option><option>Personalized / Custom Balloons</option><option>Corporate / Branded Balloons</option><option>Balloon Arch / Garland</option><option>Balloon Column / Tower</option><option>Balloon Wall / Backdrop</option><option>Balloon Ceiling</option><option>Centerpieces</option><option>Confetti Balloons</option><option>Full Event Installation</option>
@@ -115,7 +110,7 @@
         </label>
         <label class="field field-wide field-msg"><textarea name="message" rows="3" placeholder="Your Message / Event Details (Optional)"></textarea></label>
       </div>
-      <button type="submit" class="btn btn-teal btn-send"><i class="fa-solid fa-paper-plane"></i> Send Inquiry Now <i class="fa-solid fa-circle-arrow-right"></i></button>
+      <button type="submit" class="btn btn-teal btn-send">Send Inquiry Now <i class="fa-solid fa-arrow-right"></i></button>
     </form>
   </div>
 </section>

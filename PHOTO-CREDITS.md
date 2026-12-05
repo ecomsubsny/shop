@@ -3,6 +3,7 @@
 All photos are from [Unsplash](https://unsplash.com) and are used under the
 [Unsplash License](https://unsplash.com/license) (free for commercial use, no attribution required).
 They are loaded directly from Unsplash's image server (`images.unsplash.com`).
+The hero picture (`images/hero-arch.jpg`, `images/hero-bg.jpg`) comes from the site's own design mockup.
 
 To replace a photo, change the `src` of that card in `index.html` to your own image (e.g. `images/my-photo.jpg`).
 
@@ -90,7 +91,6 @@ To replace a photo, change the `src` of that card in `index.html` to your own im
 | confetti-balloons | https://images.unsplash.com/photo-1698285439446-2ad560e31a17 |
 | centerpieces | https://images.unsplash.com/photo-1748813792764-e6a4fe501c85 |
 | balloon-towers | https://images.unsplash.com/photo-1735353728536-de36b8399e2d |
-| hero | https://images.unsplash.com/photo-1741969494307-55394e3e4071 |
 | price-bouquet | https://images.unsplash.com/photo-1634037227458-abdbf697806e |
 | price-column-bouquet | https://images.unsplash.com/photo-1764605357172-a67f0b6b3dc3 |
 | price-table-bouquet | https://images.unsplash.com/photo-1748813792764-e6a4fe501c85 |
