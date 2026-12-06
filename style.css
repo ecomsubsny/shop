@@ -291,14 +291,13 @@ ul { list-style: none; }
 }
 
 @media (max-width: 640px) {
-  .cards { flex-wrap: nowrap; justify-content: flex-start; overflow-x: auto; scroll-snap-type: x mandatory; -webkit-overflow-scrolling: touch; margin: 0 -14px; padding: 3px 14px 14px; scroll-padding: 0 14px; scrollbar-width: none; }
-  .cards::-webkit-scrollbar { display: none; }
-  .cards:has(> .card:only-child) { justify-content: center; }
-  .card { flex: 0 0 285px; width: 285px; height: 437px; scroll-snap-align: start; }
-  #seasonal .section-sub::after { display: none; }
-  .card-media { margin: 10px 10px 0; }
-  .card-body { padding: 10px 14px 14px; }
-  .section-sub::after { content: "Swipe to see more \2192"; display: block; font-size: 11px; color: var(--teal-600); font-weight: 700; margin-top: 2px; }
+  /* Phone: cards stacked one below the other (no sideways swiping) */
+  .cards { flex-direction: column; flex-wrap: nowrap; align-items: center; gap: 16px; padding: 4px 0 16px; }
+  .card { flex: 0 0 auto; width: 100%; max-width: 420px; height: auto; }
+  .card:hover { transform: none; }
+  .card-media { flex: 0 0 auto; margin: 10px 10px 0; aspect-ratio: 4 / 3.2; }
+  .card-body { padding: 12px 14px 14px; }
+  .card-btn { font-size: 17px; min-height: 50px; }
 }
 
 @media (max-width: 400px) {
