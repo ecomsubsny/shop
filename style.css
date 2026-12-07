@@ -138,12 +138,12 @@ ul { list-style: none; }
 .price-group-title { display: inline-block; font-size: 19px; padding: 5px 34px; margin-bottom: 12px; }
 .pricing { display: grid; grid-template-columns: repeat(auto-fit, minmax(0, 330px)); justify-content: center; gap: 14px; text-align: left; }
 .price-card { background: #fff; border-radius: 12px; box-shadow: var(--shadow); border: 1px solid #e8ecee; overflow: hidden; }
-.price-head { position: relative; overflow: hidden; display: grid; grid-template-columns: 44% 1fr; background: linear-gradient(90deg, #0d5d62, #0f6e70); color: #fff; min-height: 96px; }
-.price-head img { position: absolute; left: 0; top: 0; width: 44%; height: 100%; object-fit: cover; -webkit-mask-image: linear-gradient(90deg, #000 70%, transparent); mask-image: linear-gradient(90deg, #000 70%, transparent); }
-.price-head > div { grid-column: 2; position: relative; padding: 8px 10px 8px 0; text-align: center; display: flex; flex-direction: column; justify-content: center; margin-left: -10px; }
-.price-head h3 { font-family: var(--font-head); font-weight: 700; font-size: 17px; line-height: 1.1; }
-.price-head p { font-family: var(--font-head); font-size: 12.5px; font-weight: 600; margin-top: 5px; }
-.price-head p.tiny { font-size: 11.5px; line-height: 1.2; }
+/* Photo on top, name band below it, then prices */
+.price-head { display: flex; flex-direction: column; color: #fff; }
+.price-head img { display: block; width: 100%; aspect-ratio: 4 / 3; height: auto; object-fit: cover; background: #f3f5f5; }
+.price-head > div { background: linear-gradient(90deg, #0d5d62, #0f6e70); padding: 12px 14px; text-align: center; display: flex; flex-direction: column; justify-content: center; min-height: 92px; }
+.price-head h3 { font-family: var(--font-head); font-weight: 700; font-size: 19px; line-height: 1.12; }
+.price-head p { font-family: var(--font-head); font-size: 13px; font-weight: 600; margin-top: 4px; opacity: .95; }
 .price-list li { display: flex; align-items: center; gap: 6px; white-space: nowrap; font-family: var(--font-head); font-weight: 700; font-size: 15px; color: var(--navy); padding: 7px 12px; border-bottom: 1px solid #eef1f2; }
 .price-list li:last-child { border-bottom: 0; }
 .price-list i { color: var(--teal-700); font-size: 13px; }
