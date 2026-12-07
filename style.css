@@ -298,3 +298,6 @@ ul { list-style: none; }
   .price-group-title { font-size: 18px; }
 }
 
+
+/* Pricing sits right after the hero */
+#pricing { padding: 24px 0 22px; }
