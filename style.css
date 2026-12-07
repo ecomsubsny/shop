@@ -133,20 +133,22 @@ ul { list-style: none; }
 .card-btn { display: flex; align-items: center; justify-content: center; gap: 8px; min-height: 48px; padding: 6px 18px; text-align: center; line-height: 1.1; border-radius: 999px; background: linear-gradient(180deg, var(--teal-500), var(--teal-700)); color: #fff; font-family: var(--font-head); font-weight: 700; font-size: 16px; }
 .card:hover .card-btn { background: linear-gradient(180deg, #ffe95a, #f3c928); color: var(--navy); }
 
-/* ----- Pricing ----- */
-.pricing { display: grid; grid-template-columns: 1.15fr 1fr 1.12fr 1.1fr 1.05fr .95fr; gap: 7px; margin-top: 10px; }
-.price-card { background: #fff; border-radius: 10px; box-shadow: var(--shadow); border: 1px solid #e8ecee; overflow: hidden; }
-.price-head { position: relative; overflow: hidden; display: grid; grid-template-columns: 46% 1fr; background: linear-gradient(90deg, #0d5d62, #0f6e70); color: #fff; min-height: 66px; }
-.price-head img { position: absolute; left: 0; top: 0; width: 46%; height: 100%; object-fit: cover; -webkit-mask-image: linear-gradient(90deg, #000 70%, transparent); mask-image: linear-gradient(90deg, #000 70%, transparent); }
-.price-head > div { grid-column: 2; position: relative; padding: 5px 6px 5px 0; text-align: center; display: flex; flex-direction: column; justify-content: center; margin-left: -10px; }
-.price-head h3 { font-family: var(--font-head); font-weight: 700; font-size: 12px; line-height: 1.05; }
-.price-head p { font-family: var(--font-head); font-size: 9.5px; font-weight: 600; margin-top: 3px; }
-.price-head p.tiny { font-size: 8.5px; line-height: 1.15; }
-.price-list li { display: flex; align-items: center; gap: 4px; white-space: nowrap; font-family: var(--font-head); font-weight: 700; font-size: 11.5px; color: var(--navy); padding: 3px 8px; border-bottom: 1px solid #eef1f2; }
+/* ----- Pricing (3 groups: Bouquet, Arch, Column) ----- */
+.price-group { margin-top: 18px; text-align: center; }
+.price-group-title { display: inline-block; font-size: 19px; padding: 5px 34px; margin-bottom: 12px; }
+.pricing { display: grid; grid-template-columns: repeat(auto-fit, minmax(0, 330px)); justify-content: center; gap: 14px; text-align: left; }
+.price-card { background: #fff; border-radius: 12px; box-shadow: var(--shadow); border: 1px solid #e8ecee; overflow: hidden; }
+.price-head { position: relative; overflow: hidden; display: grid; grid-template-columns: 44% 1fr; background: linear-gradient(90deg, #0d5d62, #0f6e70); color: #fff; min-height: 96px; }
+.price-head img { position: absolute; left: 0; top: 0; width: 44%; height: 100%; object-fit: cover; -webkit-mask-image: linear-gradient(90deg, #000 70%, transparent); mask-image: linear-gradient(90deg, #000 70%, transparent); }
+.price-head > div { grid-column: 2; position: relative; padding: 8px 10px 8px 0; text-align: center; display: flex; flex-direction: column; justify-content: center; margin-left: -10px; }
+.price-head h3 { font-family: var(--font-head); font-weight: 700; font-size: 17px; line-height: 1.1; }
+.price-head p { font-family: var(--font-head); font-size: 12.5px; font-weight: 600; margin-top: 5px; }
+.price-head p.tiny { font-size: 11.5px; line-height: 1.2; }
+.price-list li { display: flex; align-items: center; gap: 6px; white-space: nowrap; font-family: var(--font-head); font-weight: 700; font-size: 15px; color: var(--navy); padding: 7px 12px; border-bottom: 1px solid #eef1f2; }
 .price-list li:last-child { border-bottom: 0; }
-.price-list i { color: var(--teal-700); font-size: 10px; }
-.price-list b { margin-left: auto; font-size: 13px; font-weight: 800; white-space: nowrap; }
-.price-list small { font-size: 7.5px; font-weight: 700; letter-spacing: -.1px; }
+.price-list i { color: var(--teal-700); font-size: 13px; }
+.price-list b { margin-left: auto; font-size: 18px; font-weight: 800; white-space: nowrap; }
+.price-list small { font-size: 10.5px; font-weight: 700; letter-spacing: -.1px; }
 
 /* ----- Info (areas / reviews / faq) ----- */
 .info { padding-top: 12px; }
@@ -213,9 +215,6 @@ ul { list-style: none; }
   body { font-size: 15px; }
   .pill { font-size: 22px; }
   .section-sub { font-size: 13px; }
-  .price-head h3 { font-size: 13.5px; }
-  .price-list li { font-size: 13px; }
-  .price-list b { font-size: 14.5px; }
   .info-sub, .review p, .trusted p { font-size: 12px; }
   .areas li, .faq summary { font-size: 12.5px; }
   .footer-col li, .contact-list li { font-size: 11.5px; }
@@ -239,7 +238,6 @@ ul { list-style: none; }
   .inquiry { grid-column: 1 / -1; max-width: 560px; justify-self: center; width: 100%; margin: 14px 0 18px; }
   .features-inner { grid-template-columns: repeat(4, 1fr); row-gap: 10px; }
   .feature:nth-child(4) { border-right: 0; }
-  .pricing { grid-template-columns: repeat(3, 1fr); }
   .info-grid { grid-template-columns: 1fr 1fr; }
   .info-grid > #faq { grid-column: 1 / -1; }
   .footer-grid { grid-template-columns: 1fr 1fr 1fr; row-gap: 14px; }
@@ -272,8 +270,6 @@ ul { list-style: none; }
   .section-head::before, .section-head::after { display: none; }
   .pill { white-space: normal; text-align: center; font-size: 18px; padding: 5px 20px; }
   .section-sub { font-size: 13px; }
-  .price-head { min-height: 70px; }
-  .pricing { grid-template-columns: 1fr 1fr; }
   .info-grid { grid-template-columns: 1fr; }
   .info-grid > #faq { grid-column: auto; }
   .reviews { grid-template-columns: 1fr; }
@@ -298,15 +294,7 @@ ul { list-style: none; }
   .card-media { flex: 0 0 auto; margin: 10px 10px 0; aspect-ratio: 4 / 3.2; }
   .card-body { padding: 12px 14px 14px; }
   .card-btn { font-size: 17px; min-height: 50px; }
+  .pricing { grid-template-columns: minmax(0, 420px); }
+  .price-group-title { font-size: 18px; }
 }
 
-@media (max-width: 400px) {
-  .pricing { grid-template-columns: 1fr; }
-  .price-head { min-height: 78px; grid-template-columns: 38% 1fr; }
-  .price-head img { width: 38%; }
-  .price-head h3 { font-size: 15px; }
-  .price-head p, .price-head p.tiny { font-size: 11px; }
-  .price-list li { font-size: 14px; padding: 5px 12px; }
-  .price-list b { font-size: 15px; }
-  .price-list small { font-size: 10px; }
-}
