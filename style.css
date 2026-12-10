@@ -612,3 +612,4 @@ ul { list-style: none; }
   .about-table tbody th { white-space: normal; width: 38%; }
   .about-table tbody td a[href^="mailto"] { font-size: 13.5px; }
 }
+.about-table .tpl-value { display: inline-block; color: #8a979e; font-style: italic; font-size: 14px; padding: 3px 10px; border: 1px dashed #c6d3d6; border-radius: 8px; background: #f6f9fa; }
