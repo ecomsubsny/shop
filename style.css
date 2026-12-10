@@ -584,3 +584,31 @@ ul { list-style: none; }
   .nav-link { padding: 6px 6px; font-size: 12.8px; }
   .nav-link.active { padding: 6px 12px; }
 }
+
+/* ----- About NYC Balloon Shop ----- */
+.about-section { padding: 26px 0 30px; background: linear-gradient(180deg, #f3f9f8 0%, #ffffff 100%); border-top: 1px solid #e3eeec; }
+.about-grid { display: grid; grid-template-columns: 1fr 1.05fr; gap: 26px; max-width: 1200px; margin: 18px auto 0; align-items: start; }
+.about-text { background: #fff; border: 1px solid #dfeaea; border-left: 5px solid var(--teal-500); border-radius: 16px; padding: 22px 26px; box-shadow: 0 8px 22px rgba(16, 40, 50, .08); }
+.about-text p { font-size: 16px; line-height: 1.65; color: #2a3a45; margin: 0 0 14px; }
+.about-text p:last-child { margin-bottom: 0; }
+.about-card { background: #fff; border-radius: 16px; overflow: hidden; border: 1px solid #dfeaea; box-shadow: 0 12px 30px rgba(16, 40, 50, .14); }
+.about-card-title { margin: 0; padding: 14px 22px; font-family: var(--font-head); font-weight: 800; font-size: 19px; color: var(--navy); background: #fff6c9; border-bottom: 1px solid #f0e2a0; }
+.about-card-title i { color: var(--teal-700); margin-right: 8px; }
+.about-table { width: 100%; border-collapse: collapse; }
+.about-table thead tr { background: linear-gradient(90deg, #0b4f55, #11807b); }
+.about-table thead th { color: #fff; font-family: var(--font-head); font-weight: 800; font-size: 15px; letter-spacing: .4px; text-align: left; padding: 11px 22px; border-bottom: 3px solid #e9c33c; }
+.about-table tbody th, .about-table tbody td { padding: 11px 22px; border-bottom: 1px solid #edf2f2; text-align: left; vertical-align: middle; font-size: 15px; }
+.about-table tbody tr:last-child th, .about-table tbody tr:last-child td { border-bottom: 0; }
+.about-table tbody tr:nth-child(even) th, .about-table tbody tr:nth-child(even) td { background: #fafcfc; }
+.about-table tbody th { width: 44%; font-weight: 800; color: var(--navy); white-space: nowrap; }
+.about-table tbody th i { width: 20px; color: var(--teal-700); margin-right: 8px; text-align: center; }
+.about-table tbody td { color: #2a3a45; overflow-wrap: anywhere; }
+.about-table tbody td a { color: var(--teal-700); font-weight: 700; }
+@media (max-width: 1000px) { .about-grid { grid-template-columns: 1fr; max-width: 760px; } }
+@media (max-width: 640px) {
+  .about-text { padding: 18px; }
+  .about-table thead { display: none; }
+  .about-table tbody th, .about-table tbody td { padding: 10px 14px; font-size: 14.5px; }
+  .about-table tbody th { white-space: normal; width: 38%; }
+  .about-table tbody td a[href^="mailto"] { font-size: 13.5px; }
+}
