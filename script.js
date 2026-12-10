@@ -35,3 +35,47 @@ document.querySelectorAll('.faq details').forEach(d => {
 
 // Current year in the footer
 document.getElementById('year').textContent = new Date().getFullYear();
+
+// Manhattan ZIP code guide: search + map pins
+(function () {
+  const input = document.getElementById('zip-filter');
+  const rows = [...document.querySelectorAll('.zip-table tbody tr')];
+  const empty = document.querySelector('.zip-empty');
+  const pins = [...document.querySelectorAll('.map-pin')];
+  if (!input || !rows.length) return;
+
+  function setActive(hood) {
+    rows.forEach(r => r.classList.toggle('is-active', r.dataset.hood === hood));
+    pins.forEach(p => p.classList.toggle('is-active', p.dataset.hood === hood));
+  }
+
+  input.addEventListener('input', () => {
+    const q = input.value.trim().toLowerCase();
+    let shown = 0;
+    rows.forEach(r => {
+      const name = r.querySelector('th').textContent.toLowerCase();
+      const zips = [...r.querySelectorAll('.zip')];
+      const zipHit = q && /^\d+$/.test(q) && zips.some(z => z.textContent.startsWith(q));
+      const hit = !q || name.includes(q) || zipHit;
+      r.hidden = !hit;
+      zips.forEach(z => z.classList.toggle('is-match', !!(zipHit && z.textContent.startsWith(q))));
+      if (hit) shown++;
+    });
+    empty.hidden = shown > 0;
+    setActive(null);
+  });
+
+  function pick(pin) {
+    const hood = pin.dataset.hood;
+    input.value = '';
+    rows.forEach(r => { r.hidden = false; r.querySelectorAll('.zip').forEach(z => z.classList.remove('is-match')); });
+    empty.hidden = true;
+    setActive(hood);
+    const row = rows.find(r => r.dataset.hood === hood);
+    if (row) row.scrollIntoView({ behavior: 'smooth', block: 'center' });
+  }
+  pins.forEach(pin => {
+    pin.addEventListener('click', () => pick(pin));
+    pin.addEventListener('keydown', e => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); pick(pin); } });
+  });
+})();

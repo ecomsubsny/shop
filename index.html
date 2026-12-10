@@ -11,7 +11,7 @@
   <link rel="stylesheet" href="vendor/fontawesome/css/fontawesome.min.css">
   <link rel="stylesheet" href="vendor/fontawesome/css/solid.min.css">
   <link rel="stylesheet" href="vendor/fontawesome/css/brands.min.css">
-  <link rel="stylesheet" href="style.css?v=20261210f">
+  <link rel="stylesheet" href="style.css?v=20261210g">
 </head>
 <body>
 
@@ -549,6 +549,91 @@
   </div>
 </section>
 
+<!-- ===== MANHATTAN DELIVERY AREA: MAP + ZIP CODES ===== -->
+<section class="section delivery-area" id="delivery-area">
+  <div class="container">
+    <div class="section-head"><h2 class="pill pill-yellow">Balloon Delivery Throughout Manhattan, New York City</h2></div>
+    <p class="section-sub area-intro">NYC Balloon Shop focuses on balloon delivery and professional balloon decorations throughout Manhattan. Whether you are planning a birthday celebration on the Upper East Side, a corporate event in Midtown or a private party in Downtown Manhattan, our team can help coordinate balloon arrangements for your event location.</p>
+
+    <div class="area-grid">
+      <figure class="map-card">
+        <figcaption class="area-card-head"><i class="fa-solid fa-map-location-dot"></i> Manhattan Delivery Map</figcaption>
+        <svg class="manhattan-map" viewBox="0 0 330 355" role="img" aria-labelledby="map-title">
+          <title id="map-title">Map of Manhattan showing NYC Balloon Shop delivery neighborhoods from Inwood to the Financial District</title>
+          <defs>
+            <linearGradient id="isle" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#1aa39a"/><stop offset="1" stop-color="#0d6366"/></linearGradient>
+            <pattern id="waves" width="14" height="8" patternUnits="userSpaceOnUse"><path d="M0 4 Q3.5 1 7 4 T14 4" fill="none" stroke="#bfe0e0" stroke-width=".8"/></pattern>
+          </defs>
+          <rect width="330" height="355" rx="12" fill="#eaf6f6"/>
+          <rect width="330" height="355" rx="12" fill="url(#waves)" opacity=".6"/>
+          <text x="40" y="190" class="map-water" transform="rotate(-67 40 190)">HUDSON RIVER</text>
+          <text x="262" y="250" class="map-water" transform="rotate(-67 262 250)">EAST RIVER</text>
+          <path class="map-island" d="M105 345 L80 323 89 293 109 263 117 235 139 208 153 173 175 143 190 107 208 70 229 27 247 13 265 29 250 70 233 104 222 139 203 173 186 209 168 244 151 279 136 314 120 341Z"/>
+          <rect x="188.5" y="143" width="10" height="42" rx="2" class="map-park" transform="rotate(23 193.5 164)"/>
+          <text x="194" y="167" class="map-park-label" transform="rotate(-67 194 167)">Central Park</text>
+          <g class="map-pin" data-hood="inwood" tabindex="0" role="button" aria-label="Show ZIP codes for Inwood"><circle cx="241" cy="40" r="13" class="map-hit"/><path d="M241 40 L264 34" class="map-leader"/><circle cx="241" cy="40" r="5" class="map-dot"/><text x="268" y="37" text-anchor="start" class="map-label">Inwood</text></g>
+          <g class="map-pin" data-hood="washington-heights" tabindex="0" role="button" aria-label="Show ZIP codes for Washington Heights"><circle cx="222" cy="77" r="13" class="map-hit"/><path d="M222 77 L85 62" class="map-leader"/><circle cx="222" cy="77" r="5" class="map-dot"/><text x="82" y="65" text-anchor="end" class="map-label">Washington Heights</text></g>
+          <g class="map-pin" data-hood="harlem" tabindex="0" role="button" aria-label="Show ZIP codes for Harlem"><circle cx="208" cy="111" r="13" class="map-hit"/><path d="M208 111 L236 102" class="map-leader"/><circle cx="208" cy="111" r="5" class="map-dot"/><text x="240" y="105" text-anchor="start" class="map-label">Harlem</text></g>
+          <g class="map-pin" data-hood="upper-west-side" tabindex="0" role="button" aria-label="Show ZIP codes for Upper West Side"><circle cx="181" cy="155" r="13" class="map-hit"/><path d="M181 155 L80 142" class="map-leader"/><circle cx="181" cy="155" r="5" class="map-dot"/><text x="77" y="145" text-anchor="end" class="map-label">Upper West Side</text></g>
+          <g class="map-pin" data-hood="upper-east-side" tabindex="0" role="button" aria-label="Show ZIP codes for Upper East Side"><circle cx="207" cy="151" r="13" class="map-hit"/><path d="M207 151 L226 147" class="map-leader"/><circle cx="207" cy="151" r="5" class="map-dot"/><text x="230" y="150" text-anchor="start" class="map-label">Upper East Side</text></g>
+          <g class="map-pin" data-hood="midtown-manhattan" tabindex="0" role="button" aria-label="Show ZIP codes for Midtown"><circle cx="170" cy="198" r="13" class="map-hit"/><path d="M170 198 L211 192" class="map-leader"/><circle cx="170" cy="198" r="5" class="map-dot"/><text x="215" y="195" text-anchor="start" class="map-label">Midtown</text></g>
+          <g class="map-pin" data-hood="chelsea" tabindex="0" role="button" aria-label="Show ZIP codes for Chelsea"><circle cx="144" cy="232" r="13" class="map-hit"/><path d="M144 232 L90 222" class="map-leader"/><circle cx="144" cy="232" r="5" class="map-dot"/><text x="87" y="225" text-anchor="end" class="map-label">Chelsea</text></g>
+          <g class="map-pin" data-hood="flatiron-district" tabindex="0" role="button" aria-label="Show ZIP codes for Flatiron"><circle cx="151" cy="253" r="13" class="map-hit"/><path d="M151 253 L186 245" class="map-leader"/><circle cx="151" cy="253" r="5" class="map-dot"/><text x="190" y="248" text-anchor="start" class="map-label">Flatiron</text></g>
+          <g class="map-pin" data-hood="west-village" tabindex="0" role="button" aria-label="Show ZIP codes for West Village"><circle cx="125" cy="277" r="13" class="map-hit"/><path d="M125 277 L80 267" class="map-leader"/><circle cx="125" cy="277" r="5" class="map-dot"/><text x="77" y="270" text-anchor="end" class="map-label">West Village</text></g>
+          <g class="map-pin" data-hood="soho" tabindex="0" role="button" aria-label="Show ZIP codes for SoHo"><circle cx="122" cy="298" r="13" class="map-hit"/><path d="M122 298 L171 285" class="map-leader"/><circle cx="122" cy="298" r="5" class="map-dot"/><text x="175" y="288" text-anchor="start" class="map-label">SoHo</text></g>
+          <g class="map-pin" data-hood="tribeca" tabindex="0" role="button" aria-label="Show ZIP codes for Tribeca"><circle cx="106" cy="316" r="13" class="map-hit"/><path d="M106 316 L85 307" class="map-leader"/><circle cx="106" cy="316" r="5" class="map-dot"/><text x="82" y="310" text-anchor="end" class="map-label">Tribeca</text></g>
+          <g class="map-pin" data-hood="financial-district" tabindex="0" role="button" aria-label="Show ZIP codes for Financial District"><circle cx="111" cy="333" r="13" class="map-hit"/><path d="M111 333 L151 331" class="map-leader"/><circle cx="111" cy="333" r="5" class="map-dot"/><text x="155" y="334" text-anchor="start" class="map-label">Financial District</text></g>
+          <g class="map-compass" transform="translate(296 316)"><circle r="16"/><path d="M0 -11 L5 4 L0 1 L-5 4 Z"/><text y="-19" text-anchor="middle">N</text></g>
+        </svg>
+        <p class="map-note"><i class="fa-solid fa-hand-pointer"></i> Tap a neighborhood on the map to see its ZIP codes.</p>
+      </figure>
+
+      <div class="zip-card">
+        <div class="area-card-head zip-head"><span><i class="fa-solid fa-table-list"></i> Manhattan Neighborhood &amp; ZIP Code Guide</span><span class="zip-count">28 neighborhoods</span></div>
+        <label class="zip-search"><i class="fa-solid fa-magnifying-glass"></i><input type="search" id="zip-filter" placeholder="Search neighborhood or ZIP code…" aria-label="Search a neighborhood or ZIP code"></label>
+        <div class="zip-table-wrap">
+          <table class="zip-table">
+            <caption class="sr-only">Manhattan neighborhoods and their common ZIP codes for balloon delivery</caption>
+            <thead><tr><th scope="col">Neighborhood</th><th scope="col">Common ZIP Codes</th></tr></thead>
+            <tbody>
+            <tr data-hood="upper-east-side"><th scope="row"><i class="fa-solid fa-location-dot"></i> Upper East Side</th><td><span class="zip">10021</span><span class="zip">10028</span><span class="zip">10065</span><span class="zip">10075</span></td></tr>
+            <tr data-hood="upper-west-side"><th scope="row"><i class="fa-solid fa-location-dot"></i> Upper West Side</th><td><span class="zip">10023</span><span class="zip">10024</span><span class="zip">10025</span></td></tr>
+            <tr data-hood="midtown-manhattan"><th scope="row"><i class="fa-solid fa-location-dot"></i> Midtown Manhattan</th><td><span class="zip">10017</span><span class="zip">10019</span><span class="zip">10022</span><span class="zip">10036</span></td></tr>
+            <tr data-hood="times-square"><th scope="row"><i class="fa-solid fa-location-dot"></i> Times Square</th><td><span class="zip">10036</span></td></tr>
+            <tr data-hood="chelsea"><th scope="row"><i class="fa-solid fa-location-dot"></i> Chelsea</th><td><span class="zip">10001</span><span class="zip">10011</span></td></tr>
+            <tr data-hood="hudson-yards"><th scope="row"><i class="fa-solid fa-location-dot"></i> Hudson Yards</th><td><span class="zip">10001</span></td></tr>
+            <tr data-hood="hells-kitchen"><th scope="row"><i class="fa-solid fa-location-dot"></i> Hell&rsquo;s Kitchen</th><td><span class="zip">10019</span><span class="zip">10036</span></td></tr>
+            <tr data-hood="flatiron-district"><th scope="row"><i class="fa-solid fa-location-dot"></i> Flatiron District</th><td><span class="zip">10010</span></td></tr>
+            <tr data-hood="gramercy-park"><th scope="row"><i class="fa-solid fa-location-dot"></i> Gramercy Park</th><td><span class="zip">10003</span><span class="zip">10010</span></td></tr>
+            <tr data-hood="murray-hill"><th scope="row"><i class="fa-solid fa-location-dot"></i> Murray Hill</th><td><span class="zip">10016</span><span class="zip">10017</span></td></tr>
+            <tr data-hood="kips-bay"><th scope="row"><i class="fa-solid fa-location-dot"></i> Kips Bay</th><td><span class="zip">10016</span></td></tr>
+            <tr data-hood="greenwich-village"><th scope="row"><i class="fa-solid fa-location-dot"></i> Greenwich Village</th><td><span class="zip">10003</span><span class="zip">10011</span><span class="zip">10012</span></td></tr>
+            <tr data-hood="west-village"><th scope="row"><i class="fa-solid fa-location-dot"></i> West Village</th><td><span class="zip">10014</span></td></tr>
+            <tr data-hood="east-village"><th scope="row"><i class="fa-solid fa-location-dot"></i> East Village</th><td><span class="zip">10003</span><span class="zip">10009</span></td></tr>
+            <tr data-hood="soho"><th scope="row"><i class="fa-solid fa-location-dot"></i> SoHo</th><td><span class="zip">10012</span><span class="zip">10013</span></td></tr>
+            <tr data-hood="noho"><th scope="row"><i class="fa-solid fa-location-dot"></i> NoHo</th><td><span class="zip">10003</span><span class="zip">10012</span></td></tr>
+            <tr data-hood="tribeca"><th scope="row"><i class="fa-solid fa-location-dot"></i> Tribeca</th><td><span class="zip">10007</span><span class="zip">10013</span></td></tr>
+            <tr data-hood="chinatown"><th scope="row"><i class="fa-solid fa-location-dot"></i> Chinatown</th><td><span class="zip">10002</span><span class="zip">10013</span></td></tr>
+            <tr data-hood="little-italy"><th scope="row"><i class="fa-solid fa-location-dot"></i> Little Italy</th><td><span class="zip">10012</span><span class="zip">10013</span></td></tr>
+            <tr data-hood="lower-east-side"><th scope="row"><i class="fa-solid fa-location-dot"></i> Lower East Side</th><td><span class="zip">10002</span></td></tr>
+            <tr data-hood="financial-district"><th scope="row"><i class="fa-solid fa-location-dot"></i> Financial District</th><td><span class="zip">10004</span><span class="zip">10005</span><span class="zip">10006</span><span class="zip">10038</span></td></tr>
+            <tr data-hood="battery-park-city"><th scope="row"><i class="fa-solid fa-location-dot"></i> Battery Park City</th><td><span class="zip">10280</span><span class="zip">10282</span></td></tr>
+            <tr data-hood="harlem"><th scope="row"><i class="fa-solid fa-location-dot"></i> Harlem</th><td><span class="zip">10026</span><span class="zip">10027</span><span class="zip">10030</span><span class="zip">10037</span><span class="zip">10039</span></td></tr>
+            <tr data-hood="east-harlem"><th scope="row"><i class="fa-solid fa-location-dot"></i> East Harlem</th><td><span class="zip">10029</span><span class="zip">10035</span></td></tr>
+            <tr data-hood="morningside-heights"><th scope="row"><i class="fa-solid fa-location-dot"></i> Morningside Heights</th><td><span class="zip">10025</span><span class="zip">10027</span></td></tr>
+            <tr data-hood="washington-heights"><th scope="row"><i class="fa-solid fa-location-dot"></i> Washington Heights</th><td><span class="zip">10032</span><span class="zip">10033</span><span class="zip">10040</span></td></tr>
+            <tr data-hood="inwood"><th scope="row"><i class="fa-solid fa-location-dot"></i> Inwood</th><td><span class="zip">10034</span></td></tr>
+            <tr data-hood="roosevelt-island"><th scope="row"><i class="fa-solid fa-location-dot"></i> Roosevelt Island</th><td><span class="zip">10044</span></td></tr>
+            </tbody>
+          </table>
+          <p class="zip-empty" hidden>No match found. Your area may still be covered &ndash; <a href="#inquiry">send us an inquiry</a> with your ZIP code.</p>
+        </div>
+        <div class="zip-foot"><i class="fa-solid fa-circle-info"></i> Don&rsquo;t see your ZIP code? <a href="#inquiry">Contact us</a> &ndash; we&rsquo;ll confirm delivery to your location.</div>
+      </div>
+    </div>
+  </div>
+</section>
+
 <!-- ===== AREAS / REVIEWS / FAQ ===== -->
 <section class="section info">
   <div class="container info-grid">
@@ -681,6 +766,6 @@
   </div>
 </footer>
 
-<script src="script.js?v=20261210f"></script>
+<script src="script.js?v=20261210g"></script>
 </body>
 </html>

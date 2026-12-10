@@ -392,3 +392,74 @@ ul { list-style: none; }
 .project-date:empty { display: none; }
 @media (max-width: 1000px) { .projects { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
 @media (max-width: 640px) { .projects { grid-template-columns: minmax(0, 420px); justify-content: center; } }
+
+/* ----- Delivery area: Manhattan map + ZIP code guide ----- */
+.sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+.delivery-area { padding: 26px 0 30px; }
+.area-intro { max-width: 900px; margin: 8px auto 22px; font-size: 15.5px; line-height: 1.55; }
+.area-grid { display: grid; grid-template-columns: minmax(0, 470px) minmax(0, 1fr); gap: 22px; align-items: stretch; }
+.area-card-head { display: flex; align-items: center; justify-content: space-between; gap: 10px; font-family: var(--font-head); font-weight: 800; font-size: 19px; color: #fff; padding: 13px 20px; background: linear-gradient(90deg, #0b4f55, #11807b); }
+.area-card-head i { color: #f7d84a; margin-right: 6px; }
+
+.map-card { background: #fff; border-radius: 16px; overflow: hidden; box-shadow: 0 12px 30px rgba(16, 40, 50, .14); border: 1px solid #dfeaea; }
+.map-card .area-card-head { justify-content: flex-start; }
+.manhattan-map { display: block; width: 100%; height: auto; padding: 12px 12px 0; }
+.map-island { fill: url(#isle); stroke: #0b3f44; stroke-width: 1.5; filter: drop-shadow(0 6px 8px rgba(13, 99, 102, .28)); }
+.map-park { fill: #8fd18a; stroke: #4f9c4b; stroke-width: .6; }
+.map-park-label { font: 600 5.5px var(--font-body); fill: #1f5d22; text-anchor: middle; }
+.map-water { font: 700 8px var(--font-head); fill: #7fb3b5; letter-spacing: 3px; }
+.map-leader { stroke: #11243a; stroke-opacity: .45; stroke-width: .9; fill: none; }
+.map-dot { fill: #f7d84a; stroke: #11243a; stroke-width: 1.2; transition: r .15s, fill .15s; }
+.map-label { font: 700 9.5px var(--font-head); fill: #11243a; paint-order: stroke; stroke: #eaf6f6; stroke-width: 3px; stroke-linejoin: round; }
+.map-pin { cursor: pointer; outline: none; }
+.map-hit { fill: transparent; }
+.manhattan-map rect, .map-water, .map-park, .map-park-label, .map-island { pointer-events: none; }
+.map-pin:hover .map-dot, .map-pin:focus .map-dot, .map-pin.is-active .map-dot { r: 7.5; fill: #ffd400; }
+.map-pin:hover .map-label, .map-pin:focus .map-label, .map-pin.is-active .map-label { fill: #0d6366; }
+.map-compass circle { fill: #fff; stroke: #11807b; stroke-width: 1.5; }
+.map-compass path { fill: #11807b; }
+.map-compass text { font: 800 9px var(--font-head); fill: #11807b; }
+.map-note { font-size: 13px; color: #3a4955; text-align: center; padding: 8px 14px 14px; }
+.map-note i { color: var(--teal-600); margin-right: 4px; }
+
+.zip-card { display: flex; flex-direction: column; background: #fff; border-radius: 16px; overflow: hidden; box-shadow: 0 12px 30px rgba(16, 40, 50, .14); border: 1px solid #dfeaea; }
+.zip-head { border-bottom: 3px solid #e9c33c; }
+.zip-count { font-size: 13px; font-weight: 700; color: #11243a; background: linear-gradient(180deg, #ffe95a, #f3c928); padding: 4px 12px; border-radius: 999px; white-space: nowrap; }
+.zip-search { display: flex; align-items: center; gap: 10px; margin: 14px 18px 6px; padding: 0 14px; border: 1.5px solid #cfe1e1; border-radius: 999px; background: #f7fbfb; }
+.zip-search:focus-within { border-color: var(--teal-500); box-shadow: 0 0 0 3px rgba(23, 144, 137, .15); background: #fff; }
+.zip-search i { color: var(--teal-600); }
+.zip-search input { flex: 1; border: 0; outline: 0; background: transparent; font: 500 15px var(--font-body); height: 42px; min-width: 0; color: var(--navy); }
+.zip-table-wrap { flex: 1 1 0; min-height: 300px; overflow-y: auto; margin: 6px 18px 4px; border: 1px solid #e3eeee; border-radius: 12px; scrollbar-width: thin; scrollbar-color: #9fcfcb #f3f9f8; }
+.zip-table { width: 100%; border-collapse: separate; border-spacing: 0; }
+.zip-table thead th { position: sticky; top: 0; z-index: 1; background: #f3f9f8; font-family: var(--font-head); font-weight: 800; font-size: 13px; letter-spacing: 1px; text-transform: uppercase; color: #0d6366; text-align: left; padding: 10px 14px; border-bottom: 2px solid #d6e7e6; }
+.zip-table tbody th, .zip-table tbody td { padding: 11px 14px; border-bottom: 1px solid #edf2f2; vertical-align: middle; text-align: left; }
+.zip-table tbody th { font-family: var(--font-head); font-weight: 700; font-size: 16px; color: var(--navy); white-space: nowrap; width: 42%; }
+.zip-table tbody th i { color: var(--teal-600); margin-right: 6px; font-size: 13px; }
+.zip-table tbody tr:nth-child(even) th, .zip-table tbody tr:nth-child(even) td { background: #fafcfc; }
+.zip-table tbody tr { transition: background .15s; }
+.zip-table tbody tr:hover th, .zip-table tbody tr:hover td { background: #eef8f6; }
+.zip-table tbody tr.is-active th, .zip-table tbody tr.is-active td { background: #fff6c9; }
+.zip-table tbody tr.is-active th { box-shadow: inset 4px 0 0 #e9c33c; }
+.zip { display: inline-block; margin: 2px 6px 2px 0; padding: 3px 11px; border-radius: 999px; background: #e3f3f1; color: #0b4f55; font: 700 14px var(--font-head); letter-spacing: .5px; border: 1px solid #c4e3df; }
+.zip.is-match { background: #f7d84a; border-color: #e9c33c; color: #11243a; }
+.zip-empty { padding: 16px 14px; color: #3a4955; font-size: 14.5px; }
+.zip-empty a, .zip-foot a { color: var(--teal-700); font-weight: 700; text-decoration: underline; }
+.zip-foot { margin: 6px 18px 18px; padding: 12px 16px; border-radius: 12px; background: linear-gradient(90deg, #fff7cf, #fffcec); border: 1px solid #f1e3a0; font-size: 14.5px; color: #2a3a45; }
+.zip-foot i { color: #c49b12; margin-right: 6px; }
+
+@media (max-width: 1000px) {
+  .area-grid { grid-template-columns: minmax(0, 640px); justify-content: center; }
+  .map-card { max-width: 520px; margin: 0 auto; width: 100%; }
+  .zip-table-wrap { flex: none; max-height: 460px; }
+}
+@media (max-width: 640px) {
+  .area-card-head { font-size: 17px; padding: 12px 14px; }
+  .zip-head { flex-wrap: wrap; }
+  .zip-search { margin: 12px 12px 4px; }
+  .zip-table-wrap { margin: 4px 10px; max-height: 420px; }
+  .zip-table thead th { padding: 9px 10px; }
+  .zip-table tbody th, .zip-table tbody td { padding: 10px; }
+  .zip-table tbody th { font-size: 15px; white-space: normal; width: 44%; }
+  .zip { font-size: 13px; padding: 2px 9px; margin-right: 4px; }
+  .zip-foot { margin: 6px 12px 14px; }
+}
