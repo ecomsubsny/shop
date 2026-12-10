@@ -150,19 +150,32 @@ ul { list-style: none; }
 .price-list b { margin-left: auto; font-size: 18px; font-weight: 800; white-space: nowrap; }
 .price-list small { font-size: 10.5px; font-weight: 700; letter-spacing: -.1px; }
 
-/* Balloon Column + "What You Need to Know" side by side */
-.price-row-split { display: grid; grid-template-columns: 330px minmax(0, 660px); justify-content: center; gap: 14px; align-items: stretch; }
-.price-row-split .price-group { display: flex; flex-direction: column; align-items: center; }
+/* Balloon Column + 3 info sections in one row */
+.price-row-split { display: grid; grid-template-columns: 330px minmax(0, 1.35fr) minmax(0, 1fr) minmax(0, 1fr); gap: 14px; align-items: stretch; }
+.price-row-split .price-group { display: flex; flex-direction: column; align-items: center; min-width: 0; }
+.price-row-split .price-group-title { font-size: 17px; padding: 5px 22px; white-space: nowrap; }
 .price-row-split .pricing { grid-template-columns: 1fr; width: 100%; flex: 1; }
+
+/* What You Need to Know (compact) */
 .glance-card { flex: 1; width: 100%; background: #fff; border-radius: 12px; box-shadow: var(--shadow); border: 1px solid #e8ecee; overflow: hidden; text-align: left; display: flex; }
 .glance-list { flex: 1; display: flex; flex-direction: column; }
-.glance-list li { flex: 1; display: grid; grid-template-columns: 26px minmax(0, 1fr) 18px minmax(0, 1.15fr); align-items: center; column-gap: 12px; padding: 10px 18px; border-bottom: 1px solid #eef1f2; }
-.glance-list li:nth-child(odd) { background: #f8fbfb; }
+.glance-list li { flex: 1; display: grid; grid-template-columns: 24px minmax(0, 1fr); column-gap: 10px; row-gap: 1px; align-items: center; padding: 7px 14px; border-bottom: 1px solid #eef1f2; }
+.glance-list li:nth-child(odd) { background: #f6fafa; }
 .glance-list li:last-child { border-bottom: 0; }
-.glance-icon { width: 26px; height: 26px; border-radius: 50%; background: var(--teal-600); color: #fff; display: grid; place-items: center; font-size: 12px; }
-.glance-q { font-family: var(--font-head); font-weight: 700; font-size: 16px; color: var(--navy); line-height: 1.2; }
-.glance-arrow { color: var(--teal-600); font-size: 13px; }
-.glance-a { font-size: 14.5px; color: #26343f; line-height: 1.3; }
+.glance-icon { grid-row: span 2; width: 24px; height: 24px; border-radius: 50%; background: var(--teal-600); color: #fff; display: grid; place-items: center; font-size: 11px; }
+.glance-q { font-family: var(--font-head); font-weight: 700; font-size: 14.5px; color: var(--navy); line-height: 1.15; }
+.glance-arrow { display: none; }
+.glance-a { grid-column: 2; font-size: 13px; color: #3a4955; line-height: 1.25; }
+.glance-a::before { content: "\2192"; color: var(--teal-600); font-weight: 700; margin-right: 6px; }
+
+/* What's Included? / What Affects the Cost? */
+.info-box { flex: 1; width: 100%; border-radius: 12px; box-shadow: var(--shadow); text-align: left; padding: 18px 18px; display: flex; }
+.info-box-teal { background: linear-gradient(180deg, #e7f5f3, #f6fbfa); border: 1px solid #c9e6e2; }
+.info-box-yellow { background: linear-gradient(180deg, #fff6c9, #fffbe8); border: 1px solid #f1e3a0; }
+.check-list { flex: 1; display: flex; flex-direction: column; justify-content: space-evenly; gap: 10px; }
+.check-list li { display: grid; grid-template-columns: 22px minmax(0, 1fr); gap: 10px; align-items: start; font-family: var(--font-head); font-weight: 700; font-size: 15.5px; color: var(--navy); line-height: 1.25; }
+.check-list i { width: 22px; height: 22px; border-radius: 50%; display: grid; place-items: center; font-size: 11px; color: #fff; background: var(--teal-600); margin-top: 1px; }
+.info-box-yellow .check-list i { background: #1f8a46; }
 
 /* ----- Info (areas / reviews / faq) ----- */
 .info { padding-top: 12px; }
@@ -234,10 +247,14 @@ ul { list-style: none; }
   .footer-col li, .contact-list li { font-size: 11.5px; }
 }
 
+/* Medium screens: column card + Need to Know on top, the two boxes below */
+@media (max-width: 1240px) and (min-width: 641px) {
+  .price-row-split { grid-template-columns: repeat(2, minmax(0, 445px)); justify-content: center; row-gap: 22px; }
+  .price-row-split .pricing { grid-template-columns: minmax(0, 330px); justify-content: center; }
+}
+
 /* ===== Tablet ===== */
 @media (max-width: 1000px) {
-  .price-row-split { grid-template-columns: minmax(0, 660px); }
-  .price-row-split .pricing { grid-template-columns: minmax(0, 330px); justify-content: center; }
   .menu-toggle { display: block; }
   .nav { position: absolute; top: 100%; left: 0; right: 0; background: #fff; flex-direction: column; align-items: stretch; padding: 10px 14px 16px; box-shadow: 0 12px 24px rgba(0,0,0,.12); display: none; max-height: 75vh; overflow-y: auto; }
   .nav.open { display: flex; }
@@ -311,11 +328,9 @@ ul { list-style: none; }
   .card-body { padding: 12px 14px 14px; }
   .card-btn { font-size: 17px; min-height: 50px; }
   .pricing { grid-template-columns: minmax(0, 420px); }
-  .glance-list li { grid-template-columns: 26px minmax(0, 1fr); row-gap: 3px; padding: 11px 14px; }
-  .glance-arrow { display: none; }
+  .price-row-split { grid-template-columns: minmax(0, 420px); justify-content: center; }
   .price-row-split .pricing { grid-template-columns: minmax(0, 420px); }
-  .price-row-split { grid-template-columns: minmax(0, 420px); }
-  .glance-a { grid-column: 2; }
+  .glance-list li { padding: 10px 14px; }
   .price-group-title { font-size: 18px; }
 }
 
