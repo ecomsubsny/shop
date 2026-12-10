@@ -463,3 +463,30 @@ ul { list-style: none; }
   .zip { font-size: 13px; padding: 2px 9px; margin-right: 4px; }
   .zip-foot { margin: 6px 12px 14px; }
 }
+
+/* ----- Why choose us (feature / benefit table) ----- */
+.why-choose { padding: 26px 0 30px; background: linear-gradient(180deg, #f3f9f8 0%, #ffffff 100%); border-top: 1px solid #e3eeec; }
+.why-intro { max-width: 900px; margin: 8px auto 22px; font-size: 15.5px; line-height: 1.55; }
+.why-card { max-width: 1000px; margin: 0 auto; background: #fff; border-radius: 16px; overflow: hidden; box-shadow: 0 12px 30px rgba(16, 40, 50, .14); border: 1px solid #dfeaea; }
+.why-table { width: 100%; border-collapse: collapse; }
+.why-table thead tr { background: linear-gradient(90deg, #0b4f55, #11807b); }
+.why-table thead th { background: transparent; color: #fff; font-family: var(--font-head); font-weight: 800; font-size: 17px; letter-spacing: .4px; text-align: left; padding: 15px 24px; border-bottom: 3px solid #e9c33c; }
+.why-table thead th i { color: #f7d84a; margin-right: 8px; }
+.why-table tbody th, .why-table tbody td { padding: 15px 24px; border-bottom: 1px solid #edf2f2; text-align: left; vertical-align: middle; }
+.why-table tbody tr:last-child th, .why-table tbody tr:last-child td { border-bottom: 0; }
+.why-table tbody tr:nth-child(even) th, .why-table tbody tr:nth-child(even) td { background: #fafcfc; }
+.why-table tbody tr { transition: background .15s; }
+.why-table tbody tr:hover th, .why-table tbody tr:hover td { background: #fff8d9; }
+.why-table tbody th { width: 46%; font-family: var(--font-head); font-weight: 800; font-size: 17.5px; color: var(--navy); }
+.why-icon { display: inline-grid; place-items: center; width: 40px; height: 40px; border-radius: 12px; margin-right: 14px; vertical-align: middle; background: linear-gradient(180deg, var(--teal-500), var(--teal-700)); color: #fff; font-size: 17px; box-shadow: 0 5px 12px rgba(13, 99, 102, .25); }
+.why-table tbody td { font-size: 15.5px; color: #2a3a45; }
+.why-table tbody td i { color: #1f8a46; margin-right: 10px; font-size: 16px; }
+@media (max-width: 640px) {
+  .why-table thead { display: none; }
+  .why-table tbody tr { display: block; padding: 14px 16px; border-bottom: 1px solid #edf2f2; }
+  .why-table tbody tr:nth-child(even) { background: #fafcfc; }
+  .why-table tbody th, .why-table tbody td { display: block; width: auto; padding: 0; border: 0; background: none !important; }
+  .why-table tbody th { font-size: 16.5px; display: flex; align-items: center; }
+  .why-icon { width: 36px; height: 36px; font-size: 15px; margin-right: 12px; flex: 0 0 36px; }
+  .why-table tbody td { margin: 8px 0 0 48px; font-size: 14.5px; }
+}
