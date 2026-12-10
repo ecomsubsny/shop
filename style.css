@@ -516,14 +516,17 @@ ul { list-style: none; }
 
 /* ----- FAQ (full width) ----- */
 .faq-section { padding: 26px 0 34px; background: linear-gradient(180deg, #fff 0%, #f3f9f8 100%); }
-.faq-section .faq { max-width: 900px; margin: 18px auto 0; display: grid; gap: 10px; }
+.faq-section .faq { display: block; max-width: 1200px; margin: 18px auto 0; columns: 2; column-gap: 18px; }
+.faq-section .faq details { break-inside: avoid; margin-bottom: 12px; }
+.faq-section .faq details p a { color: var(--teal-700); font-weight: 700; text-decoration: underline; }
+@media (max-width: 900px) { .faq-section .faq { columns: 1; max-width: 760px; } }
 .faq-section .faq details { background: #fff; border: 1px solid #dfeaea; border-radius: 14px; box-shadow: 0 4px 12px rgba(16, 40, 50, .07); overflow: hidden; }
 .faq-section .faq details[open] { border-color: #bfdcd9; box-shadow: 0 10px 22px rgba(16, 40, 50, .1); }
-.faq-section .faq summary { font-size: 17px; font-weight: 700; padding: 16px 20px; gap: 14px; }
+.faq-section .faq summary { font-size: 16px; font-weight: 700; padding: 14px 18px; gap: 12px; line-height: 1.3; }
 .faq-section .faq summary::before { content: "\f128"; font-family: "Font Awesome 6 Free"; font-weight: 900; font-size: 13px; color: #fff; width: 28px; height: 28px; flex: 0 0 28px; border-radius: 50%; display: grid; place-items: center; background: linear-gradient(180deg, var(--teal-500), var(--teal-700)); margin: 0; }
 .faq-section .faq summary::after { content: "+"; width: 30px; height: 30px; flex: 0 0 30px; border-radius: 50%; display: grid; place-items: center; background: #fff6c9; color: var(--navy); font-size: 20px; }
 .faq-section .faq details[open] summary::after { content: "\2212"; background: linear-gradient(180deg, #ffe95a, #f3c928); }
-.faq-section .faq details p { font-size: 15.5px; line-height: 1.6; padding: 0 22px 18px 62px; color: #3a4955; }
+.faq-section .faq details p { font-size: 15px; line-height: 1.6; padding: 0 20px 16px 58px; color: #3a4955; }
 @media (max-width: 640px) {
   .faq-section .faq summary { font-size: 15.5px; padding: 14px 14px; }
   .faq-section .faq details p { padding: 0 16px 16px 16px; font-size: 14.5px; }
