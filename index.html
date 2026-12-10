@@ -17,7 +17,7 @@
   <link rel="stylesheet" href="vendor/fontawesome/css/fontawesome.min.css">
   <link rel="stylesheet" href="vendor/fontawesome/css/solid.min.css">
   <link rel="stylesheet" href="vendor/fontawesome/css/brands.min.css">
-  <link rel="stylesheet" href="style.css?v=20261211h">
+  <link rel="stylesheet" href="style.css?v=20261211j">
 </head>
 <body>
 
@@ -106,14 +106,25 @@
           <i class="fa-solid fa-chevron-down select-caret"></i>
         </label>
         <label class="field"><i class="fa-solid fa-location-dot"></i><input name="zip" type="text" inputmode="numeric" maxlength="5" placeholder="Delivery ZIP Code *" required></label>
-        <label class="field field-wide"><i class="fa-solid fa-location-dot"></i>
-          <select name="service" required>
-            <option value="" disabled selected>Select Balloon Service *</option>
-            <option>Balloon Delivery</option><option>Balloon Bouquet</option><option>Personalized / Custom Balloons</option><option>Corporate / Branded Balloons</option><option>Balloon Arch / Garland</option><option>Balloon Column / Tower</option><option>Balloon Wall / Backdrop</option><option>Balloon Ceiling</option><option>Centerpieces</option><option>Confetti Balloons</option><option>Full Event Installation</option>
+        <label class="field field-wide"><i class="fa-solid fa-champagne-glasses"></i>
+          <select name="occasion" required>
+            <option value="" disabled selected>Occasion / Event / Theme *</option>
+            <option>Birthday</option><option>Anniversary</option><option>Wedding</option><option>Engagement / Proposal</option><option>Bridal Shower</option><option>Baby Shower</option><option>Gender Reveal</option><option>Graduation</option><option>Prom / School Event</option><option>Corporate Event</option><option>Grand Opening</option><option>Holiday Celebration</option><option>Religious / Cultural Event</option><option>Get Well Soon</option><option>Congratulations</option><option>Just Because</option><option>Custom Theme / Other</option>
           </select>
           <i class="fa-solid fa-chevron-down select-caret"></i>
         </label>
+        <div class="field-wide inq-place" role="group" aria-label="Balloons are for">
+          <span class="inq-place-label"><i class="fa-solid fa-house-chimney"></i> Balloons are for?</span>
+          <label class="inq-check"><input type="checkbox" name="placement" value="Inside"><span><i class="fa-solid fa-couch"></i> Inside</span></label>
+          <label class="inq-check"><input type="checkbox" name="placement" value="Outside"><span><i class="fa-solid fa-tree"></i> Outside</span></label>
+        </div>
         <label class="field field-wide field-msg"><textarea name="message" rows="3" placeholder="Your Message / Event Details (Optional)"></textarea></label>
+        <label class="field field-wide inq-file">
+          <i class="fa-solid fa-paperclip"></i>
+          <span class="inq-file-text"><b>Attach design you like</b><small>Image, PDF, Word or Excel · max 10 MB</small></span>
+          <span class="inq-file-btn">Choose file</span>
+          <input type="file" name="attachment" accept="image/*,.pdf,.doc,.docx,.xls,.xlsx,.csv">
+        </label>
       </div>
       <p class="inq-msg" role="alert" hidden></p>
       <button type="submit" class="btn btn-teal btn-send">Send Inquiry Now <i class="fa-solid fa-arrow-right"></i></button>
@@ -1269,6 +1280,6 @@
 <script src="script.js?v=20261210g"></script>
 <script>window.NYC_BOOKING = { apiUrl: "https://script.google.com/macros/s/AKfycbw4E6CPn3Hrt7q311yYcGEWZ2jAFNgPimT4L_j9SwS-P-3N7gELKY3wLbZN1IOuRcw/exec" }; /* Google Apps Script web app – see BOOKING-SETUP.md */</script>
 <script src="booking.js?v=4"></script>
-<script src="inquiry.js?v=2"></script>
+<script src="inquiry.js?v=4"></script>
 </body>
 </html>

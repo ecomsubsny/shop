@@ -100,7 +100,7 @@ function book_(d) {
     date: clean(d.date, 10), time: clean(d.time, 5),
     name: clean(d.name, 80), phone: clean(d.phone, 30), email: clean(d.email, 120),
     service: clean(d.service, 60), address: clean(d.address, 200), zip: clean(d.zip, 10),
-    notes: clean(d.notes, 1000)
+    notes: clean(d.notes, 1000), placement: clean(d.placement, 40)
   };
 
   if (!isDate_(b.date) || slotTimes_().indexOf(b.time) === -1) return { ok: false, error: 'bad_slot' };
@@ -118,6 +118,18 @@ function book_(d) {
     return { ok: false, error: 'too_soon' };
   }
 
+  // Optional customer file (image / PDF / Word / Excel, max 10 MB) – emailed to the shop.
+  let attachment = null;
+  if (d.file && d.file.data) {
+    const ALLOWED = /^(image\/|application\/pdf$|application\/msword$|application\/vnd\.openxmlformats-officedocument\.(wordprocessingml|spreadsheetml)|application\/vnd\.ms-excel$|text\/csv$)/;
+    const type = String(d.file.type || '');
+    const name = clean(d.file.name, 120).replace(/[\\/:*?"<>|]/g, '_') || 'attachment';
+    if (!ALLOWED.test(type) && !/\.(pdf|docx?|xlsx?|csv|png|jpe?g|gif|webp|heic)$/i.test(name)) return { ok: false, error: 'bad_file' };
+    const bytes = Utilities.base64Decode(String(d.file.data));
+    if (bytes.length > 10 * 1024 * 1024) return { ok: false, error: 'file_too_big' };
+    attachment = Utilities.newBlob(bytes, type || 'application/octet-stream', name);
+  }
+
   // Lock so two people pressing "Book" at the same moment can't both get the slot.
   const lock = LockService.getScriptLock();
   if (!lock.tryLock(20000)) return { ok: false, error: 'busy_try_again' };
@@ -133,7 +145,9 @@ function book_(d) {
       'Phone: ' + b.phone,
       'Email: ' + b.email,
       'Address: ' + (b.address ? b.address + ', ' : '') + b.zip,
-      'Notes: ' + (b.notes || '—')
+      'Balloons are for: ' + (b.placement || '—'),
+      'Notes: ' + (b.notes || '—'),
+      'Attachment: ' + (attachment ? attachment.getName() + ' (sent to ' + (CONFIG.NOTIFY_EMAIL || 'owner') + ' by email)' : '—')
     ].join('\n');
 
     const options = { description: description, location: (b.address ? b.address + ', ' : '') + 'New York, NY ' + b.zip };
@@ -142,12 +156,14 @@ function book_(d) {
 
     if (CONFIG.NOTIFY_EMAIL) {
       const when = Utilities.formatDate(start, tz, "EEEE, MMMM d, yyyy 'at' h:mm a") + ' (ET)';
-      MailApp.sendEmail({
+      const mail = {
         to: CONFIG.NOTIFY_EMAIL,
         replyTo: b.email,
         subject: 'New booking: ' + b.service + ' – ' + when,
         body: 'New website booking for ' + when + '\n\n' + description
-      });
+      };
+      if (attachment) mail.attachments = [attachment];
+      MailApp.sendEmail(mail);
     }
     return { ok: true, id: ev.getId() };
   } finally {

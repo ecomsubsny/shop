@@ -828,3 +828,30 @@ ul { list-style: none; }
 .inq-done p { margin: 6px 0; font-size: 14.5px; line-height: 1.5; color: #2a3a45; }
 .inq-done .inq-done-sub { font-size: 13px; color: #5b6b72; }
 .inq-done .inq-again { margin-top: 10px; }
+
+/* ----- Hero inquiry: inside/outside + attachment ----- */
+.inq-place { display: flex; align-items: center; flex-wrap: wrap; gap: 8px; padding: 2px 2px; }
+.inq-place-label { font-size: 14px; font-weight: 600; color: #222; margin-right: 4px; }
+.inq-place-label i { color: #1b2a33; margin-right: 6px; }
+.inq-check { position: relative; cursor: pointer; }
+.inq-check input { position: absolute; opacity: 0; width: 1px; height: 1px; }
+.inq-check span { display: inline-flex; align-items: center; gap: 7px; padding: 7px 14px; border-radius: 999px; border: 1px solid #d6dce0; background: #fff; font-size: 13.5px; font-weight: 600; color: #1b2a33; transition: all .15s; }
+.inq-check span i { color: var(--teal-700); font-size: 13px; }
+.inq-check input:checked + span { background: linear-gradient(180deg, var(--teal-500), var(--teal-700)); border-color: var(--teal-700); color: #fff; box-shadow: 0 4px 10px rgba(13, 99, 102, .25); }
+.inq-check input:checked + span i { color: #f7d84a; }
+.inq-check input:focus-visible + span { box-shadow: 0 0 0 3px rgba(23, 144, 137, .25); }
+.inq-file { cursor: pointer; padding: 6px 8px 6px 12px; border-style: dashed; background: #fbfdfd; }
+.inq-file:hover { border-color: var(--teal-500); background: #f3faf9; }
+.inq-file input[type="file"] { position: absolute; inset: 0; opacity: 0; cursor: pointer; width: 100%; height: 100%; }
+.inq-file-text { flex: 1; min-width: 0; display: flex; flex-direction: column; line-height: 1.25; }
+.inq-file-text b { font-size: 14px; font-weight: 600; color: #222; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.inq-file-text small { font-size: 11.5px; color: #6b7a82; }
+.inq-file-btn { flex: 0 0 auto; padding: 7px 12px; border-radius: 8px; font-size: 13px; font-weight: 700; color: #fff; background: linear-gradient(180deg, var(--teal-500), var(--teal-700)); }
+.inq-file.has-file { border-style: solid; border-color: var(--teal-500); background: #eef7f6; }
+.inq-file.has-file .inq-file-btn { background: #fff; color: var(--teal-700); border: 1px solid var(--teal-500); }
+@media (max-width: 640px) {
+  .inq-place { gap: 6px; }
+  .inq-place-label { font-size: 13.5px; margin-right: 0; }
+  .inq-place-label i { display: none; }
+  .inq-check span { padding: 6px 11px; font-size: 13px; gap: 6px; }
+}
