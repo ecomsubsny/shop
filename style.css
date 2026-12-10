@@ -576,3 +576,11 @@ ul { list-style: none; }
 .footer-brand .logo-img { height: 58px; margin: 0 auto; }
 .footer-brand .logo { display: flex; justify-content: center; }
 @media (max-width: 640px) { .logo-img { height: 50px; } }
+.header .logo { flex: 0 0 auto; }
+.logo-img { max-width: none; }
+@media (max-width: 1180px) and (min-width: 1001px) {
+  .logo-img { height: 58px; margin: -4px 0; }
+  .nav { gap: 0; }
+  .nav-link { padding: 6px 6px; font-size: 12.8px; }
+  .nav-link.active { padding: 6px 12px; }
+}
