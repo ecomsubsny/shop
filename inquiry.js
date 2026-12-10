@@ -39,7 +39,7 @@
     if (!keepMsg) say('');
     if (!d || d < dateEl.min || d > dateEl.max) { setTimeOptions('<option value="" disabled selected>Select date first</option>', false); return Promise.resolve(); }
     setTimeOptions('<option value="" disabled selected>Loading times…</option>', false);
-    return fetch(CFG.apiUrl + '?action=availability&from=' + d + '&to=' + d)
+    return fetch(CFG.apiUrl + '?action=availability&from=' + d + '&to=' + d + '&_=' + Date.now(), { cache: 'no-store' })
       .then(function (r) { return r.json(); })
       .then(function (data) {
         if (!data || !data.ok) throw new Error('bad');

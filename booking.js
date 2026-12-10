@@ -96,8 +96,8 @@
       loadedMonths[key] = true;
       return Promise.resolve(true);
     }
-    var url = CFG.apiUrl + (CFG.apiUrl.indexOf('?') === -1 ? '?' : '&') + 'action=availability&from=' + r.from + '&to=' + r.to;
-    var p = fetch(url).then(function (res) { return res.json(); }).then(function (data) {
+    var url = CFG.apiUrl + (CFG.apiUrl.indexOf('?') === -1 ? '?' : '&') + 'action=availability&from=' + r.from + '&to=' + r.to + '&_=' + Date.now();
+    var p = fetch(url, { cache: 'no-store' }).then(function (res) { return res.json(); }).then(function (data) {
       if (!data || !data.ok) throw new Error('bad response');
       if (data.config) {
         ['open', 'close', 'slot', 'notice', 'daysAhead'].forEach(function (k) { if (data.config[k] != null) CFG[k] = data.config[k]; });
