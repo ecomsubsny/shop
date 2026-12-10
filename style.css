@@ -569,3 +569,10 @@ ul { list-style: none; }
   .social-desc { font-size: 12.5px; min-height: 34px; }
   .social-go { font-size: 13px; padding: 6px 14px; }
 }
+
+/* ----- Logo image ----- */
+.logo { display: inline-flex; align-items: center; }
+.logo-img { display: block; height: 72px; width: auto; margin: -6px 0; }
+.footer-brand .logo-img { height: 58px; margin: 0 auto; }
+.footer-brand .logo { display: flex; justify-content: center; }
+@media (max-width: 640px) { .logo-img { height: 50px; } }
