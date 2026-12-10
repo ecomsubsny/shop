@@ -17,7 +17,7 @@
   <link rel="stylesheet" href="vendor/fontawesome/css/fontawesome.min.css">
   <link rel="stylesheet" href="vendor/fontawesome/css/solid.min.css">
   <link rel="stylesheet" href="vendor/fontawesome/css/brands.min.css">
-  <link rel="stylesheet" href="style.css?v=20261211g">
+  <link rel="stylesheet" href="style.css?v=20261211h">
 </head>
 <body>
 
@@ -99,7 +99,13 @@
         <label class="field"><i class="fa-solid fa-envelope"></i><input name="email" type="email" placeholder="Email Address *" required></label>
         <label class="field"><i class="fa-solid fa-phone"></i><input name="phone" type="tel" placeholder="Phone Number *" required></label>
         <label class="field"><i class="fa-solid fa-calendar-days"></i><input name="date" type="text" placeholder="Event Date *" onfocus="this.type='date'" required></label>
-        <label class="field field-wide"><i class="fa-solid fa-location-dot"></i><input name="zip" type="text" inputmode="numeric" placeholder="Delivery ZIP Code *" required></label>
+        <label class="field field-time"><i class="fa-solid fa-clock"></i>
+          <select name="time" required disabled>
+            <option value="" disabled selected>Select date first</option>
+          </select>
+          <i class="fa-solid fa-chevron-down select-caret"></i>
+        </label>
+        <label class="field"><i class="fa-solid fa-location-dot"></i><input name="zip" type="text" inputmode="numeric" maxlength="5" placeholder="Delivery ZIP Code *" required></label>
         <label class="field field-wide"><i class="fa-solid fa-location-dot"></i>
           <select name="service" required>
             <option value="" disabled selected>Select Balloon Service *</option>
@@ -109,7 +115,9 @@
         </label>
         <label class="field field-wide field-msg"><textarea name="message" rows="3" placeholder="Your Message / Event Details (Optional)"></textarea></label>
       </div>
+      <p class="inq-msg" role="alert" hidden></p>
       <button type="submit" class="btn btn-teal btn-send">Send Inquiry Now <i class="fa-solid fa-arrow-right"></i></button>
+      <p class="inq-note"><i class="fa-solid fa-calendar-check"></i> Times shown are live from our calendar (New York time)</p>
     </form>
   </div>
 </section>
@@ -1260,6 +1268,7 @@
 
 <script src="script.js?v=20261210g"></script>
 <script>window.NYC_BOOKING = { apiUrl: "https://script.google.com/macros/s/AKfycbw4E6CPn3Hrt7q311yYcGEWZ2jAFNgPimT4L_j9SwS-P-3N7gELKY3wLbZN1IOuRcw/exec" }; /* Google Apps Script web app – see BOOKING-SETUP.md */</script>
-<script src="booking.js?v=2"></script>
+<script src="booking.js?v=3"></script>
+<script src="inquiry.js?v=1"></script>
 </body>
 </html>

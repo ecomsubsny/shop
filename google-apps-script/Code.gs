@@ -15,8 +15,8 @@
 const CONFIG = {
   CALENDAR_ID: 'primary',            // or a dedicated calendar's ID, e.g. "abc123@group.calendar.google.com"
   TIMEZONE: 'America/New_York',
-  OPEN_HOUR: 9,                      // first slot starts 9:00 AM
-  CLOSE_HOUR: 21,                    // last slot must end by 9:00 PM
+  OPEN_HOUR: 0,                      // first slot starts 12:00 AM (midnight) – 24-hour booking
+  CLOSE_HOUR: 24,                    // last slot ends at midnight
   SLOT_MINUTES: 60,                  // length of each booking slot
   MIN_NOTICE_HOURS: 3,               // can't book less than 3 hours ahead
   MAX_DAYS_AHEAD: 60,                // booking window
@@ -104,10 +104,11 @@ function book_(d) {
   };
 
   if (!isDate_(b.date) || slotTimes_().indexOf(b.time) === -1) return { ok: false, error: 'bad_slot' };
-  if (!b.name || !b.phone || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(b.email) || !b.address || !/^\d{5}$/.test(b.zip)) {
+  const fromInquiry = String(d.source || '') === 'inquiry';   // hero inquiry form: address is optional
+  if (!b.name || !b.phone || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(b.email) || (!b.address && !fromInquiry) || !/^\d{5}$/.test(b.zip)) {
     return { ok: false, error: 'missing_fields' };
   }
-  if (SERVICES.indexOf(b.service) === -1) b.service = SERVICES[0];
+  if (!b.service) b.service = SERVICES[0];
 
   const tz = CONFIG.TIMEZONE;
   const start = at_(b.date, b.time);
@@ -125,17 +126,17 @@ function book_(d) {
     if (cal.getEvents(start, end).length > 0) return { ok: false, error: 'taken' };
 
     const description = [
-      'Booked from the NYC Balloon Shop website',
+      'Booked from the NYC Balloon Shop website' + (fromInquiry ? ' (inquiry form)' : ' (booking calendar)'),
       '',
       'Service: ' + b.service,
       'Name: ' + b.name,
       'Phone: ' + b.phone,
       'Email: ' + b.email,
-      'Address: ' + b.address + ', ' + b.zip,
+      'Address: ' + (b.address ? b.address + ', ' : '') + b.zip,
       'Notes: ' + (b.notes || '—')
     ].join('\n');
 
-    const options = { description: description, location: b.address + ', New York, NY ' + b.zip };
+    const options = { description: description, location: (b.address ? b.address + ', ' : '') + 'New York, NY ' + b.zip };
     if (CONFIG.INVITE_CUSTOMER) { options.guests = b.email; options.sendInvites = true; }
     const ev = cal.createEvent('🎈 ' + b.service + ' – ' + b.name, start, end, options);
 

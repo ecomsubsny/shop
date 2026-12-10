@@ -8,7 +8,7 @@
   if (!root) return;
 
   var CFG = Object.assign({
-    apiUrl: '', tz: 'America/New_York', open: 9, close: 21, slot: 60, notice: 3, daysAhead: 60
+    apiUrl: '', tz: 'America/New_York', open: 0, close: 24, slot: 60, notice: 3, daysAhead: 60
   }, window.NYC_BOOKING || {});
   var LIVE = !!CFG.apiUrl;
   var DEMO_KEY = 'nycbs-demo-bookings';
@@ -158,7 +158,7 @@
     if (sel.date === n.date) {          // hide times that have already passed today (or are inside the notice window)
       list = list.filter(function (s) { return +s.t.slice(0, 2) * 60 + +s.t.slice(3) >= n.min + CFG.notice * 60; });
     }
-    var groups = [['Morning', 'fa-sun', 0, 12], ['Afternoon', 'fa-cloud-sun', 12, 17], ['Evening', 'fa-moon', 17, 24]];
+    var groups = [['Late Night', 'fa-star', 0, 6], ['Morning', 'fa-sun', 6, 12], ['Afternoon', 'fa-cloud-sun', 12, 17], ['Evening', 'fa-moon', 17, 24]];
     var html = '';
     groups.forEach(function (g) {
       var items = list.filter(function (s) { var h = +s.t.slice(0, 2); return h >= g[2] && h < g[3]; });
@@ -296,4 +296,5 @@
   var minDate = els.form.querySelector('[name="zip"]');
   if (minDate) minDate.addEventListener('input', function () { this.value = this.value.replace(/\D/g, '').slice(0, 5); });
   setStep(1); showView('pick'); renderSlots(); refresh();
+  window.NYC_BOOKING_REFRESH = function () { loadedMonths = {}; refresh(true); };
 })();

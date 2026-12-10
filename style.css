@@ -810,3 +810,21 @@ ul { list-style: none; }
   .bk-fields { grid-template-columns: 1fr; }
   .bk-done-summary li { grid-template-columns: 22px 70px 1fr; font-size: 14px; }
 }
+
+/* ----- Hero inquiry form: live times ----- */
+.inquiry .field select:disabled { color: #8a979e; cursor: not-allowed; }
+.inquiry .field-time select option:disabled { color: #b0b8bc; }
+.inq-msg { margin: 10px 0 0; padding: 8px 12px; border-radius: 10px; font-size: 13.5px; font-weight: 600; line-height: 1.4; background: #eef7f6; color: var(--teal-700); }
+.inq-msg.is-error { background: #fdeeee; color: #8a2f2f; border: 1px solid #f3cccc; }
+.inq-msg a { color: inherit; font-weight: 800; }
+.inq-note { margin: 8px 0 0; text-align: center; font-size: 12px; color: #5b6b72; }
+.inq-note i { color: var(--teal-700); margin-right: 4px; }
+.btn-send.is-busy { opacity: .75; pointer-events: none; }
+.btn-send.is-busy i::before { content: "\f110"; }
+.btn-send.is-busy i { animation: bk-spin .8s linear infinite; }
+.inq-done { text-align: center; padding: 14px 6px 6px; }
+.inq-done-icon { width: 62px; height: 62px; margin: 0 auto 8px; border-radius: 50%; display: grid; place-items: center; font-size: 28px; color: #fff; background: linear-gradient(180deg, #23a96a, #15834f); box-shadow: 0 0 0 8px rgba(35,169,106,.14); }
+.inq-done h3 { margin: 6px 0; font-family: var(--font-head); font-weight: 800; font-size: 22px; color: var(--navy); }
+.inq-done p { margin: 6px 0; font-size: 14.5px; line-height: 1.5; color: #2a3a45; }
+.inq-done .inq-done-sub { font-size: 13px; color: #5b6b72; }
+.inq-done .inq-again { margin-top: 10px; }

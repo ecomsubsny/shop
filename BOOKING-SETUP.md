@@ -43,7 +43,7 @@ Edit `CONFIG` at the top of `Code.gs`. After any change, deploy the new version:
 | Setting | Default | Meaning |
 |---|---|---|
 | `CALENDAR_ID` | `primary` | Which calendar is used. A separate "Bookings" calendar is recommended. Copy its ID from that calendar's settings. |
-| `OPEN_HOUR` / `CLOSE_HOUR` | 9 / 21 | First slot 9 AM; last slot ends by 9 PM |
+| `OPEN_HOUR` / `CLOSE_HOUR` | 0 / 24 | 24-hour booking: first slot 12 AM, last slot 11 PM |
 | `SLOT_MINUTES` | 60 | Length of each booking |
 | `MIN_NOTICE_HOURS` | 3 | How soon before a time it can still be booked |
 | `MAX_DAYS_AHEAD` | 60 | How far ahead people can book |
@@ -52,7 +52,7 @@ Edit `CONFIG` at the top of `Code.gs`. After any change, deploy the new version:
 
 **Note on `CALENDAR_ID`:** every event in the chosen calendar blocks that time, including all-day events. If you use your main calendar, personal all-day events (birthdays, reminders) will block whole days. A dedicated "Bookings" calendar avoids that.
 
-The service list is in `SERVICES` in `Code.gs`. The list in `index.html` should match it.
+The hero inquiry form (`#inquiry`) uses the same backend: picking a date loads the free times, and sending the form creates the calendar event (address optional there).
 
 ## Blocking time manually
 Add any event to the calendar (for example "Closed" or "Fully booked") and those times disappear from the website automatically.
