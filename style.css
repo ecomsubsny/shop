@@ -855,3 +855,7 @@ ul { list-style: none; }
   .inq-place-label i { display: none; }
   .inq-check span { padding: 6px 11px; font-size: 13px; gap: 6px; }
 }
+.inq-file { overflow: hidden; }
+.inq-progress { position: absolute; left: 0; right: 0; bottom: 0; height: 4px; background: #dcebea; }
+.inq-progress > span { display: block; height: 100%; width: 0; background: linear-gradient(90deg, var(--teal-500), #f3c928); transition: width .2s; }
+.inq-file input[type="file"]:disabled { cursor: progress; }

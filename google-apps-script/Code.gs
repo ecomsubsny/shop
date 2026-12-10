@@ -21,7 +21,11 @@ const CONFIG = {
   MIN_NOTICE_HOURS: 3,               // can't book less than 3 hours ahead
   MAX_DAYS_AHEAD: 60,                // booking window
   NOTIFY_EMAIL: 'nycballoonshop@gmail.com', // owner notification ('' to turn off)
-  INVITE_CUSTOMER: true              // add the customer as a guest so they get a calendar invite
+  INVITE_CUSTOMER: true,             // add the customer as a guest so they get a calendar invite
+  UPLOAD_FOLDER_NAME: 'NYC Balloon Shop – Customer Files', // Google Drive folder for customer attachments
+  UPLOAD_MAX_GB: 5,                  // safety cap per file (videos are fine)
+  UPLOADS_PER_HOUR: 60,              // abuse guard: max uploads started per hour
+  EMAIL_ATTACH_MAX_MB: 15            // files up to this size are also attached to the notification email
 };
 
 const SERVICES = [
@@ -49,8 +53,10 @@ function doGet(e) {
 function doPost(e) {
   try {
     const data = JSON.parse((e && e.postData && e.postData.contents) || '{}');
-    if (data.action !== 'book') return json_({ ok: false, error: 'bad_request' });
-    return json_(book_(data));
+    if (data.action === 'book') return json_(book_(data));
+    if (data.action === 'upload_start') return json_(uploadStart_(data));
+    if (data.action === 'upload_chunk') return json_(uploadChunk_(data));
+    return json_({ ok: false, error: 'bad_request' });
   } catch (err) {
     return json_({ ok: false, error: 'server', message: String(err) });
   }
@@ -118,16 +124,11 @@ function book_(d) {
     return { ok: false, error: 'too_soon' };
   }
 
-  // Optional customer file (image / PDF / Word / Excel, max 10 MB) – emailed to the shop.
-  let attachment = null;
-  if (d.file && d.file.data) {
-    const ALLOWED = /^(image\/|application\/pdf$|application\/msword$|application\/vnd\.openxmlformats-officedocument\.(wordprocessingml|spreadsheetml)|application\/vnd\.ms-excel$|text\/csv$)/;
-    const type = String(d.file.type || '');
-    const name = clean(d.file.name, 120).replace(/[\\/:*?"<>|]/g, '_') || 'attachment';
-    if (!ALLOWED.test(type) && !/\.(pdf|docx?|xlsx?|csv|png|jpe?g|gif|webp|heic)$/i.test(name)) return { ok: false, error: 'bad_file' };
-    const bytes = Utilities.base64Decode(String(d.file.data));
-    if (bytes.length > 10 * 1024 * 1024) return { ok: false, error: 'file_too_big' };
-    attachment = Utilities.newBlob(bytes, type || 'application/octet-stream', name);
+  // Optional customer file (image, video, PDF, Word, Excel …) – already uploaded to Google Drive by the browser.
+  let upload = null;
+  if (d.upload && d.upload.url) {
+    upload = finishedUpload_(String(d.upload.url), Number(d.upload.size) || 0);
+    if (!upload) return { ok: false, error: 'upload_failed' };
   }
 
   // Lock so two people pressing "Book" at the same moment can't both get the slot.
@@ -147,7 +148,7 @@ function book_(d) {
       'Address: ' + (b.address ? b.address + ', ' : '') + b.zip,
       'Balloons are for: ' + (b.placement || '—'),
       'Notes: ' + (b.notes || '—'),
-      'Attachment: ' + (attachment ? attachment.getName() + ' (sent to ' + (CONFIG.NOTIFY_EMAIL || 'owner') + ' by email)' : '—')
+      'Attachment: ' + (upload ? upload.getName() + '\n  ' + upload.getUrl() : '—')
     ].join('\n');
 
     const options = { description: description, location: (b.address ? b.address + ', ' : '') + 'New York, NY ' + b.zip };
@@ -162,13 +163,108 @@ function book_(d) {
         subject: 'New booking: ' + b.service + ' – ' + when,
         body: 'New website booking for ' + when + '\n\n' + description
       };
-      if (attachment) mail.attachments = [attachment];
+      // small files are attached to the email as well; every file is linked from Google Drive
+      if (upload && upload.getSize() <= CONFIG.EMAIL_ATTACH_MAX_MB * 1024 * 1024) {
+        try { mail.attachments = [upload.getBlob()]; } catch (err) { /* link is in the body */ }
+      }
       MailApp.sendEmail(mail);
     }
     return { ok: true, id: ev.getId() };
   } finally {
     lock.releaseLock();
   }
+}
+
+/* ---------------- Customer file uploads (Google Drive) ----------------
+ * 1. upload_start: creates a resumable Google Drive upload session in the shop's folder.
+ * 2. The browser sends the file straight to that session (or in chunks through upload_chunk).
+ * 3. book: confirms the upload finished and links the file in the calendar event and email.
+ */
+
+const UPLOAD_URL_PREFIX = 'https://www.googleapis.com/upload/drive/v3/files?uploadType=resumable&upload_id=';
+
+function uploadFolder_() {
+  const props = PropertiesService.getScriptProperties();
+  const id = props.getProperty('UPLOAD_FOLDER_ID');
+  if (id) {
+    try { const f = DriveApp.getFolderById(id); if (!f.isTrashed()) return f; } catch (err) { /* recreate */ }
+  }
+  const folder = DriveApp.createFolder(CONFIG.UPLOAD_FOLDER_NAME);
+  props.setProperty('UPLOAD_FOLDER_ID', folder.getId());
+  return folder;
+}
+
+function allowedFile_(name, type) {
+  return /^(image|video)\//.test(type) ||
+    /^(application\/pdf|application\/msword|application\/vnd\.openxmlformats-officedocument\.|application\/vnd\.ms-|text\/csv)/.test(type) ||
+    /\.(pdf|docx?|xlsx?|csv|pptx?|png|jpe?g|gif|webp|heic|heif|svg|mp4|mov|m4v|avi|webm|3gp|mkv|wmv)$/i.test(name);
+}
+
+function uploadStart_(d) {
+  const size = Number(d.size) || 0;
+  const name = String(d.name || 'attachment').replace(/[\\/:*?"<>|]/g, '_').slice(0, 120);
+  const type = String(d.type || 'application/octet-stream').slice(0, 100);
+  if (!size || size > CONFIG.UPLOAD_MAX_GB * 1024 * 1024 * 1024) return { ok: false, error: 'file_too_big' };
+  if (!allowedFile_(name, type)) return { ok: false, error: 'bad_file' };
+
+  const cache = CacheService.getScriptCache();
+  const count = Number(cache.get('uploads_started') || 0);
+  if (count >= CONFIG.UPLOADS_PER_HOUR) return { ok: false, error: 'busy_try_again' };
+  cache.put('uploads_started', String(count + 1), 3600);
+
+  const label = [String(d.date || '').slice(0, 10), String(d.customer || '').replace(/[\\/:*?"<>|]/g, '_').slice(0, 60)]
+    .filter(String).join(' – ');
+  const meta = { name: (label ? label + ' – ' : '') + name, parents: [uploadFolder_().getId()] };
+  const headers = {
+    Authorization: 'Bearer ' + ScriptApp.getOAuthToken(),
+    'X-Upload-Content-Type': type,
+    'X-Upload-Content-Length': String(size)
+  };
+  const origin = String(d.origin || '');
+  if (/^https:\/\/[a-z0-9.-]+(:\d+)?$/i.test(origin)) headers.Origin = origin; // lets the browser upload directly
+  const res = UrlFetchApp.fetch('https://www.googleapis.com/upload/drive/v3/files?uploadType=resumable', {
+    method: 'post', contentType: 'application/json; charset=UTF-8', payload: JSON.stringify(meta),
+    headers: headers, muteHttpExceptions: true
+  });
+  const h = res.getHeaders();
+  const loc = h.Location || h.location;
+  if (res.getResponseCode() !== 200 || !loc) return { ok: false, error: 'server', message: res.getContentText().slice(0, 300) };
+  return { ok: true, uploadUrl: loc, chunk: 8 * 1024 * 1024 };
+}
+
+function validUploadUrl_(url) { return url.indexOf(UPLOAD_URL_PREFIX) === 0; }
+
+// Fallback path: the browser sends 8 MB pieces here and they are forwarded to the Drive session.
+function uploadChunk_(d) {
+  const url = String(d.uploadUrl || '');
+  if (!validUploadUrl_(url)) return { ok: false, error: 'bad_request' };
+  const bytes = Utilities.base64Decode(String(d.data || ''));
+  const start = Number(d.offset) || 0, total = Number(d.total) || 0;
+  if (!bytes.length || !total) return { ok: false, error: 'bad_request' };
+  const res = UrlFetchApp.fetch(url, {
+    method: 'put', contentType: 'application/octet-stream', payload: bytes,
+    headers: { 'Content-Range': 'bytes ' + start + '-' + (start + bytes.length - 1) + '/' + total },
+    muteHttpExceptions: true
+  });
+  const code = res.getResponseCode();
+  if (code === 308) return { ok: true, done: false };
+  if (code === 200 || code === 201) return { ok: true, done: true };
+  return { ok: false, error: 'upload_failed', code: code };
+}
+
+// Confirms a finished upload and returns the Drive file (only files inside the shop's upload folder).
+function finishedUpload_(url, size) {
+  if (!validUploadUrl_(url) || !size) return null;
+  const res = UrlFetchApp.fetch(url, { method: 'put', payload: '', headers: { 'Content-Range': 'bytes */' + size }, muteHttpExceptions: true });
+  const code = res.getResponseCode();
+  if (code !== 200 && code !== 201) return null;
+  let id = '';
+  try { id = JSON.parse(res.getContentText()).id; } catch (err) { return null; }
+  const file = DriveApp.getFileById(id);
+  const folderId = uploadFolder_().getId();
+  const parents = file.getParents();
+  while (parents.hasNext()) { if (parents.next().getId() === folderId) return file; }
+  return null;
 }
 
 /* ---------------- Helpers ---------------- */
@@ -216,5 +312,6 @@ function testSetup() {
   const today = Utilities.formatDate(new Date(), CONFIG.TIMEZONE, 'yyyy-MM-dd');
   const r = getAvailability_(today, addDays_(today, 2));
   Logger.log('Calendar: ' + getCalendar_().getName());
+  Logger.log('Upload folder: ' + uploadFolder_().getUrl());
   Logger.log(JSON.stringify(r.days, null, 1));
 }

@@ -63,34 +63,85 @@
 
   dateEl.addEventListener('change', function () { loadTimes(dateEl.value); });
 
-  // attachment (image / PDF / Word / Excel, max 10 MB) – emailed to the shop with the booking
-  var MAX_FILE = 10 * 1024 * 1024;
+  // attachment (image, video, PDF, Word, Excel …) – uploaded to the shop's Google Drive, linked in the booking
+  var MAX_FILE = 5 * 1024 * 1024 * 1024;  // 5 GB safety cap
   var fileEl = form.querySelector('[name="attachment"]');
   var fileBox = fileEl && fileEl.closest('.inq-file');
   var fileText = fileBox && fileBox.querySelector('.inq-file-text b');
   var fileBtn = fileBox && fileBox.querySelector('.inq-file-btn');
+  var bar = fileBox && fileBox.querySelector('.inq-progress');
   function resetFile() {
     if (!fileEl) return;
     fileEl.value = ''; fileBox.classList.remove('has-file');
     fileText.textContent = 'Attach design you like'; fileBtn.textContent = 'Choose file';
+    progress(null);
+  }
+  function progress(p) {
+    if (!bar) return;
+    if (p == null) { bar.hidden = true; bar.firstChild.style.width = '0'; fileEl.disabled = false; return; }
+    bar.hidden = false; fileEl.disabled = true;
+    bar.firstChild.style.width = Math.round(p * 100) + '%';
+    fileBtn.textContent = p >= 1 ? 'Uploaded' : 'Uploading ' + Math.round(p * 100) + '%';
   }
   if (fileEl) fileEl.addEventListener('change', function () {
     var f = fileEl.files && fileEl.files[0];
     if (!f) return resetFile();
-    if (f.size > MAX_FILE) { resetFile(); say('That file is larger than 10 MB. Please choose a smaller file.', 'error'); return; }
+    if (f.size > MAX_FILE) { resetFile(); say('That file is too large. Please send it by email instead.', 'error'); return; }
     say(''); fileBox.classList.add('has-file');
     fileText.textContent = f.name; fileBtn.textContent = 'Change';
   });
-  function readFile() {
-    var f = fileEl && fileEl.files && fileEl.files[0];
-    if (!f) return Promise.resolve(null);
-    return new Promise(function (res, rej) {
-      var r = new FileReader();
-      r.onload = function () { res({ name: f.name, type: f.type || 'application/octet-stream', data: String(r.result).split(',')[1] || '' }); };
-      r.onerror = rej;
-      r.readAsDataURL(f);
+
+  function api(body) {
+    return fetch(CFG.apiUrl, { method: 'POST', headers: { 'Content-Type': 'text/plain;charset=utf-8' }, body: JSON.stringify(body) })
+      .then(function (r) { return r.json(); });
+  }
+  // Straight to Google Drive (fast). Resolves true when every byte was sent.
+  function directUpload(url, f) {
+    return new Promise(function (res) {
+      var sent = false, xhr = new XMLHttpRequest();
+      xhr.open('PUT', url);
+      xhr.upload.onprogress = function (e) { if (e.lengthComputable) progress(e.loaded / e.total); };
+      xhr.upload.onload = function () { sent = true; };
+      xhr.onload = function () { res(xhr.status === 200 || xhr.status === 201 || sent); };
+      xhr.onerror = function () { res(sent); };
+      xhr.send(f);
     });
   }
+  // Fallback: 8 MB pieces through the booking script.
+  function chunkedUpload(url, f, size) {
+    var offset = 0;
+    function next() {
+      if (offset >= f.size) return Promise.resolve(true);
+      var piece = f.slice(offset, offset + size);
+      return new Promise(function (res, rej) {
+        var r = new FileReader();
+        r.onload = function () { res(String(r.result).split(',')[1] || ''); };
+        r.onerror = rej; r.readAsDataURL(piece);
+      }).then(function (b64) {
+        return api({ action: 'upload_chunk', uploadUrl: url, offset: offset, total: f.size, data: b64 });
+      }).then(function (r) {
+        if (!r || !r.ok) throw new Error('chunk');
+        offset += piece.size; progress(offset / f.size);
+        return r.done ? true : next();
+      });
+    }
+    return next();
+  }
+  function uploadFile(meta) {
+    var f = fileEl && fileEl.files && fileEl.files[0];
+    if (!f) return Promise.resolve(null);
+    progress(0); say('Uploading your file… please keep this page open.');
+    return api({ action: 'upload_start', name: f.name, type: f.type, size: f.size, date: meta.date, customer: meta.name, origin: location.origin })
+      .then(function (r) {
+        if (!r || !r.ok) { var e = new Error('start'); e.code = r && r.error; throw e; }
+        return directUpload(r.uploadUrl, f).then(function (ok) {
+          if (ok) return true;
+          progress(0);
+          return chunkedUpload(r.uploadUrl, f, r.chunk || 8 * 1024 * 1024);
+        }).then(function () { progress(1); return { url: r.uploadUrl, size: f.size, name: f.name }; });
+      });
+  }
+
 
   form.addEventListener('submit', function (e) {
     e.preventDefault();
@@ -105,22 +156,25 @@
       address: '', notes: fd.get('message') || ''
     };
     btn.disabled = true; btn.classList.add('is-busy'); say('');
-    readFile()
-      .then(function (file) {
-        if (file) { data.file = file; say('Uploading your file…'); }
-        return fetch(CFG.apiUrl, { method: 'POST', headers: { 'Content-Type': 'text/plain;charset=utf-8' }, body: JSON.stringify(data) });
+    uploadFile(data)
+      .then(function (up) {
+        if (up) { data.upload = { url: up.url, size: up.size }; data.fileName = up.name; say('Saving your booking…'); }
+        return api(data);
       })
-      .then(function (r) { return r.json(); })
       .then(function (r) {
         if (r && r.ok) { say(''); return done(data); }
         if (r && r.error === 'taken') {
           return loadTimes(data.date, true).then(function () { say('Sorry, ' + time12(data.time) + ' was just booked. Please choose another time.', 'error'); });
         }
-        if (r && (r.error === 'bad_file' || r.error === 'file_too_big')) return say('Please attach an image, PDF, Word or Excel file up to 10 MB.', 'error');
+        if (r && r.error === 'upload_failed') { progress(null); return say('The file upload didn\'t finish. Please try again.', 'error'); }
         if (r && r.error === 'too_soon') return say('That time is too close to book online. Please pick a later time or call us.', 'error');
         say('Something went wrong. Please try again or call <a href="tel:+12123003597">+1 (212) 300-3597</a>.', 'error');
       })
-      .catch(function () { say('Connection problem. Please try again or call <a href="tel:+12123003597">+1 (212) 300-3597</a>.', 'error'); })
+      .catch(function (err) {
+        progress(null); if (fileEl && fileEl.files && fileEl.files[0]) fileBtn.textContent = 'Change';
+        if (err && (err.code === 'bad_file' || err.code === 'file_too_big')) return say('This file type can\'t be uploaded. Please attach an image, video, PDF, Word or Excel file.', 'error');
+        say((err && (err.message === 'start' || err.message === 'chunk') ? 'The file upload didn\'t finish. ' : 'Connection problem. ') + 'Please try again or call <a href="tel:+12123003597">+1 (212) 300-3597</a>.', 'error');
+      })
       .then(function () { btn.disabled = false; btn.classList.remove('is-busy'); });
   });
 
@@ -133,7 +187,7 @@
     box.innerHTML = '<div class="inq-done-icon"><i class="fa-solid fa-check"></i></div>' +
       '<h3>Inquiry Received – Time Reserved!</h3>' +
       '<p><b>' + longDate(d.date) + '</b> at <b>' + time12(d.time) + ' (ET)</b><br>' + esc(d.service) + (d.placement ? ' · ' + esc(d.placement) : '') + ' · ZIP ' + esc(d.zip) +
-      (d.file ? '<br><i class="fa-solid fa-paperclip"></i> ' + esc(d.file.name) : '') + '</p>' +
+      (d.fileName ? '<br><i class="fa-solid fa-paperclip"></i> ' + esc(d.fileName) : '') + '</p>' +
       '<p class="inq-done-sub">A calendar invite was sent to ' + esc(d.email) + '. Our team will contact you shortly to confirm the details.</p>' +
       '<button type="button" class="btn btn-teal inq-again">Send another inquiry</button>';
     grid.hidden = true; btn.hidden = true; form.querySelector('.inq-note').hidden = true;
