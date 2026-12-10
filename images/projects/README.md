@@ -1,13 +1,17 @@
 # Recent project photos
 
-Put your own project photos here (at least 1000px wide), using these exact file names:
+The images in this folder are placeholders ("Project photo coming soon").
+Replace each one with your own project photo (at least 1000px wide, 4:3 works best),
+keeping the exact same file name:
 
-- birthday-balloon-delivery-upper-east-side-manhattan.jpg
-- corporate-event-balloon-columns-midtown-manhattan.jpg
-- anniversary-balloon-setup-times-square-manhattan.jpg
-- balloon-garland-decoration-soho-manhattan.jpg
-- grand-opening-balloon-arch-chelsea-manhattan.jpg
-- custom-30th-birthday-balloons-tribeca-manhattan.jpg
+| File | Suggested alt text once your photo is in |
+| --- | --- |
+| birthday-balloon-delivery-upper-east-side-manhattan.jpg | Personalized birthday helium balloon bouquet delivered to an apartment on the Upper East Side of Manhattan. |
+| corporate-event-balloon-columns-midtown-manhattan.jpg | Black and white balloon columns framing an office reception desk for a corporate event in Midtown Manhattan. |
+| anniversary-balloon-setup-times-square-manhattan.jpg | Rose gold heart and confetti balloon anniversary setup in a hotel room near Times Square, Manhattan. |
+| balloon-garland-decoration-soho-manhattan.jpg | Champagne and white organic balloon garland decorating a restaurant dining table in SoHo, Manhattan. |
+| grand-opening-balloon-arch-chelsea-manhattan.jpg | Teal balloon arch framing a storefront entrance for a grand opening in Chelsea, Manhattan. |
+| custom-30th-birthday-balloons-tribeca-manhattan.jpg | Gold number 30 foil balloons with a personalized Happy Birthday balloon delivered in Tribeca, Manhattan. |
 
-Then in index.html (section `recent-projects`): set each completion date, update the alt text
-to describe your photo, and remove `hidden` from the `<section>` tag to show it on the site.
+Also fill in each project's completion date in index.html (section `recent-projects`):
+`<time class="project-date" datetime="2026-03">Completed March 2026</time>`
