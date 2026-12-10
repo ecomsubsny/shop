@@ -613,3 +613,57 @@ ul { list-style: none; }
   .about-table tbody td a[href^="mailto"] { font-size: 13.5px; }
 }
 .about-table .tpl-value { display: inline-block; color: #8a979e; font-style: italic; font-size: 14px; padding: 3px 10px; border: 1px dashed #c6d3d6; border-radius: 8px; background: #f6f9fa; }
+
+/* ----- Balloon Delivery in NYC (premium content block) ----- */
+.nyc-guide { padding: 28px 0 34px; background: radial-gradient(1200px 420px at 50% 0%, #fff8d6 0%, rgba(255,248,214,0) 70%), linear-gradient(180deg, #ffffff 0%, #f3f9f8 100%); border-top: 1px solid #efe3b0; }
+.nyc-guide .container { max-width: 1200px; }
+.guide-hero { position: relative; display: grid; grid-template-columns: 84px 1fr; gap: 22px; margin: 20px auto 0; padding: 26px 30px; border-radius: 20px; color: #eaf6f5; background: linear-gradient(135deg, #0b3f47 0%, #0d6366 55%, #179089 100%); box-shadow: 0 18px 40px rgba(11, 63, 71, .28); overflow: hidden; }
+.guide-hero::before { content: ""; position: absolute; inset: 0; border-radius: 20px; padding: 2px; background: linear-gradient(135deg, #f7d84a, rgba(247,216,74,0) 40%, rgba(247,216,74,0) 60%, #e9c33c); -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0); -webkit-mask-composite: xor; mask-composite: exclude; pointer-events: none; }
+.guide-hero::after { content: ""; position: absolute; right: -60px; top: -60px; width: 220px; height: 220px; border-radius: 50%; background: radial-gradient(circle, rgba(247,216,74,.22), rgba(247,216,74,0) 70%); pointer-events: none; }
+.guide-hero-icon { width: 84px; height: 84px; border-radius: 22px; display: grid; place-items: center; font-size: 36px; color: var(--navy); background: linear-gradient(180deg, #ffe95a, #f3c928); box-shadow: 0 10px 22px rgba(0,0,0,.22); }
+.guide-hero-text p { margin: 0 0 12px; font-size: 16px; line-height: 1.65; color: #d9eeec; }
+.guide-hero-text .guide-lead { font-size: 17.5px; color: #fff; font-weight: 500; }
+.guide-chips { list-style: none; margin: 16px 0 0; padding: 0; display: flex; flex-wrap: wrap; gap: 9px; }
+.guide-chips li { display: inline-flex; align-items: center; gap: 8px; padding: 7px 14px; border-radius: 999px; font-size: 14px; font-weight: 700; color: #fff; background: rgba(255,255,255,.1); border: 1px solid rgba(247,216,74,.55); }
+.guide-chips li i { color: #f7d84a; }
+.guide-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 22px; margin-top: 22px; }
+.guide-card { position: relative; background: #fff; border-radius: 18px; padding: 24px 26px 22px; border: 1px solid #dfeaea; box-shadow: 0 12px 28px rgba(16, 40, 50, .1); border-top: 5px solid var(--teal-500); transition: transform .2s, box-shadow .2s; }
+.guide-card:nth-child(2) { border-top-color: #e9c33c; }
+.guide-card:hover { transform: translateY(-3px); box-shadow: 0 18px 36px rgba(16, 40, 50, .14); }
+.guide-card-head { display: flex; align-items: center; gap: 14px; margin-bottom: 12px; }
+.guide-num { flex: 0 0 48px; height: 48px; border-radius: 14px; display: grid; place-items: center; font-family: var(--font-head); font-weight: 800; font-size: 20px; color: #fff; background: linear-gradient(180deg, var(--teal-500), var(--teal-700)); box-shadow: 0 6px 14px rgba(13, 99, 102, .28); }
+.guide-card:nth-child(2) .guide-num { color: var(--navy); background: linear-gradient(180deg, #ffe95a, #f3c928); box-shadow: 0 6px 14px rgba(201, 162, 39, .3); }
+.guide-card h3 { margin: 0; font-family: var(--font-head); font-weight: 800; font-size: 22px; line-height: 1.2; color: var(--navy); }
+.guide-card p { margin: 0 0 12px; font-size: 15.5px; line-height: 1.65; color: #2a3a45; }
+.guide-sub { margin: 16px 0 10px; font-family: var(--font-head); font-size: 14px; font-weight: 800; letter-spacing: .8px; text-transform: uppercase; color: var(--teal-700); }
+.guide-tags { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; gap: 8px; }
+.guide-tags li { display: inline-flex; align-items: center; gap: 7px; padding: 6px 12px; border-radius: 10px; font-size: 14px; font-weight: 700; color: var(--teal-700); background: #eef7f6; border: 1px solid #cfe6e3; }
+.guide-tags-gold li { color: #6b5410; background: #fff8d9; border-color: #f0e0a0; }
+.guide-tags-gold li i { color: #b8901a; }
+.guide-cta { display: flex; align-items: center; justify-content: space-between; gap: 26px; margin-top: 22px; padding: 24px 30px; border-radius: 20px; background: linear-gradient(135deg, #fff6c9 0%, #fffbe8 60%, #ffffff 100%); border: 2px solid #f0d96a; box-shadow: 0 12px 28px rgba(201, 162, 39, .18); }
+.guide-cta h3 { margin: 0 0 8px; font-family: var(--font-head); font-weight: 800; font-size: 23px; color: var(--navy); }
+.guide-cta h3 i { color: var(--teal-700); margin-right: 6px; }
+.guide-cta p { margin: 0; font-size: 15.5px; line-height: 1.6; color: #3a4750; max-width: 720px; }
+.guide-steps { list-style: none; margin: 14px 0 0; padding: 0; display: flex; flex-wrap: wrap; gap: 8px 18px; }
+.guide-steps li { font-size: 14.5px; font-weight: 700; color: var(--navy); }
+.guide-steps li i { color: var(--teal-700); margin-right: 6px; }
+.guide-cta-actions { display: flex; flex-direction: column; gap: 10px; flex: 0 0 auto; }
+.guide-btn { font-size: 16.5px; padding: 13px 26px; }
+.guide-btn-ghost { background: #fff; color: var(--teal-700); border: 2px solid var(--teal-500); }
+.guide-note { margin: 12px 0 0; text-align: center; font-size: 13px; color: #6b7a82; }
+@media (max-width: 1000px) {
+  .guide-grid { grid-template-columns: 1fr; max-width: 760px; margin-left: auto; margin-right: auto; }
+  .guide-hero, .guide-cta { max-width: 760px; margin-left: auto; margin-right: auto; }
+  .guide-cta { flex-direction: column; align-items: stretch; }
+  .guide-cta-actions { flex-direction: row; flex-wrap: wrap; }
+  .guide-cta-actions .btn { flex: 1 1 200px; }
+}
+@media (max-width: 640px) {
+  .guide-hero { grid-template-columns: 1fr; padding: 22px 18px; }
+  .guide-hero-icon { width: 60px; height: 60px; font-size: 26px; border-radius: 16px; }
+  .guide-hero-text .guide-lead { font-size: 16.5px; }
+  .guide-card { padding: 20px 18px; }
+  .guide-card h3 { font-size: 20px; }
+  .guide-cta { padding: 20px 18px; }
+  .guide-cta h3 { font-size: 21px; }
+}
