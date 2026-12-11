@@ -1013,3 +1013,20 @@ ul { list-style: none; }
 .map-3d .map-shadow, .map-3d .map-island-shine, .map-3d .map-parkgrp, .map-3d .compass-shadow { pointer-events: none; }
 .map-3d .map-extrude path { stroke: none; }
 .map-3d .map-extrude path:first-child { stroke: #052a2e; stroke-width: 1; }
+
+/* ===== What if something goes wrong (policy template) ===== */
+.goes-wrong { padding: 34px 0 36px; background: linear-gradient(180deg, #ffffff 0%, #f3f9f8 100%); }
+.gw-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; max-width: 1060px; margin: 20px auto 0; }
+.gw-card { display: flex; gap: 14px; align-items: flex-start; background: #fff; border: 1px solid #dfeaea; border-top: 4px solid var(--teal-500); border-radius: 14px; padding: 18px 18px 16px; box-shadow: 0 10px 24px rgba(16, 40, 50, .08); }
+.gw-card:nth-child(even) { border-top-color: #e9c33c; }
+.gw-icon { flex: 0 0 44px; height: 44px; border-radius: 12px; display: grid; place-items: center; font-size: 19px; color: #fff; background: linear-gradient(180deg, var(--teal-500), var(--teal-700)); box-shadow: 0 6px 14px rgba(13, 99, 102, .25); }
+.gw-card:nth-child(even) .gw-icon { color: var(--navy); background: linear-gradient(180deg, #ffe95a, #f3c928); box-shadow: 0 6px 14px rgba(201, 162, 39, .28); }
+.gw-body h3 { margin: 0 0 4px; font-family: var(--font-head); font-weight: 800; font-size: 18px; line-height: 1.2; color: var(--navy); }
+.gw-q { margin: 0 0 10px; font-size: 14px; line-height: 1.5; color: #4a5a63; }
+.gw-a { margin: 0; }
+.tpl-value { display: inline-block; color: #8a979e; font-style: italic; font-size: 13.5px; padding: 3px 10px; border: 1px dashed #c6d3d6; border-radius: 8px; background: #f6f9fa; }
+.gw-foot { text-align: center; margin: 18px 0 0; font-size: 14.5px; color: #3a4750; }
+.gw-foot i { color: var(--teal-700); margin-right: 6px; }
+.gw-foot a { color: var(--teal-700); font-weight: 700; }
+@media (max-width: 1000px) { .gw-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); max-width: 760px; } }
+@media (max-width: 640px) { .gw-grid { grid-template-columns: 1fr; } .gw-card { padding: 16px 14px; } }
