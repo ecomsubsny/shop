@@ -1057,3 +1057,19 @@ ul { list-style: none; }
 }
 .price-row-split { padding-top: 16px; }
 @media (max-width: 1000px) { .price-row-split { padding-top: 0; } }
+
+/* ===== SEO copy blocks ===== */
+.price-group-intro { max-width: 860px; margin: 0 auto 16px; text-align: center; font-size: 15.5px; line-height: 1.6; color: #3a4750; }
+.section-intro { max-width: 920px; margin: 6px auto 20px; text-align: center; font-size: 15.5px; line-height: 1.65; color: #3a4750; }
+.area-hoods { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 14px; max-width: 1180px; margin: 22px auto 0; }
+.area-hood { background: #fff; border: 1px solid #dfeaea; border-left: 4px solid var(--teal-500); border-radius: 14px; padding: 16px 18px; box-shadow: 0 8px 20px rgba(16, 40, 50, .07); }
+.area-hood:nth-child(even) { border-left-color: #e9c33c; }
+.area-hood h3 { margin: 0 0 6px; font-family: var(--font-head); font-weight: 800; font-size: 18px; color: var(--navy); }
+.area-hood h3 i { color: var(--teal-700); margin-right: 6px; }
+.area-hood p { margin: 0; font-size: 14.5px; line-height: 1.6; color: #3a4750; }
+.zip-intro { margin: 0 0 10px; font-size: 14px; color: #3a4750; }
+.zip-intro a { color: var(--teal-700); font-weight: 700; }
+@media (max-width: 1000px) { .area-hoods { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+@media (max-width: 640px) { .area-hoods { grid-template-columns: 1fr; } .section-intro, .price-group-intro { font-size: 15px; text-align: left; } }
+.zip-card .zip-intro { margin: 0; padding: 10px 18px 2px; }
+@media (max-width: 640px) { .zip-card .zip-intro { padding: 10px 12px 2px; } }
