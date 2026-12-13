@@ -142,7 +142,7 @@ ul { list-style: none; }
 .price-head { display: flex; flex-direction: column; color: #fff; }
 .price-head img { display: block; width: 100%; aspect-ratio: 4 / 3; height: auto; object-fit: cover; background: #f3f5f5; }
 .price-head > div { background: linear-gradient(90deg, #0d5d62, #0f6e70); padding: 12px 14px; text-align: center; display: flex; flex-direction: column; justify-content: center; min-height: 92px; }
-.price-head h3 { font-family: var(--font-head); font-weight: 700; font-size: 19px; line-height: 1.12; }
+.price-head h3, .price-head h4 { font-family: var(--font-head); font-weight: 700; font-size: 19px; line-height: 1.12; }
 .price-head p { font-family: var(--font-head); font-size: 13px; font-weight: 600; margin-top: 4px; opacity: .95; }
 .price-list li { display: flex; align-items: center; gap: 6px; white-space: nowrap; font-family: var(--font-head); font-weight: 700; font-size: 15px; color: var(--navy); padding: 7px 12px; border-bottom: 1px solid #eef1f2; }
 .price-list li:last-child { border-bottom: 0; }
@@ -780,7 +780,7 @@ ul { list-style: none; }
 .bk-done { text-align: center; max-width: 620px; margin: 6px auto 0; }
 .bk-done-icon { width: 84px; height: 84px; margin: 0 auto 12px; border-radius: 50%; display: grid; place-items: center; font-size: 38px; color: #fff; background: linear-gradient(180deg, #23a96a, #15834f); box-shadow: 0 0 0 10px rgba(35,169,106,.14), 0 14px 28px rgba(21,131,79,.3); animation: bk-pop .45s cubic-bezier(.2,1.6,.4,1); }
 @keyframes bk-pop { from { transform: scale(.4); opacity: 0; } }
-.bk-done h3 { margin: 6px 0 8px; font-family: var(--font-head); font-weight: 800; font-size: 30px; color: var(--navy); }
+.bk-done h3, .bk-done .bk-done-title { margin: 6px 0 8px; font-family: var(--font-head); font-weight: 800; font-size: 30px; color: var(--navy); }
 .bk-done-text { margin: 0 0 16px; font-size: 15.5px; line-height: 1.6; color: #3a4750; }
 .bk-done-summary { list-style: none; margin: 0 0 18px; padding: 6px 18px; text-align: left; border-radius: 16px; background: #fbfdfd; border: 1px solid #e3eded; }
 .bk-done-summary li { display: grid; grid-template-columns: 26px 90px 1fr; align-items: center; gap: 6px; padding: 10px 0; border-bottom: 1px solid #edf2f2; font-size: 15px; }
@@ -954,7 +954,7 @@ ul { list-style: none; }
 .booking-inline .bk-submit { margin-top: 12px; padding: 11px 20px; font-size: 17px; }
 .booking-inline .bk-fine { margin-top: 6px; font-size: 11.5px; }
 .booking-inline .bk-done-icon { width: 60px; height: 60px; font-size: 28px; }
-.booking-inline .bk-done h3 { font-size: 24px; }
+.booking-inline .bk-done h3, .booking-inline .bk-done .bk-done-title { font-size: 24px; }
 .booking-inline .bk-done-summary li { padding: 7px 0; font-size: 14px; }
 
 @media (max-width: 1000px) {
