@@ -1090,3 +1090,21 @@ ul { list-style: none; }
   .cards-illus .card-desc { min-height: 0; }
 }
 @media (min-width: 1001px) { .cards-illus { max-width: 830px; margin-left: auto; margin-right: auto; } }
+
+/* ===== Service pages (Birthday Balloon Delivery) ===== */
+.crumbs { font-size: 13.5px; color: #3a4750; margin: 0 0 10px; }
+.crumbs a { color: var(--teal-700); font-weight: 700; text-decoration: none; }
+.crumbs a:hover { text-decoration: underline; }
+.crumbs i { font-size: 10px; margin: 0 6px; color: #8aa3a6; }
+.bd-tags { justify-content: center; max-width: 980px; margin: 18px auto 0; }
+.bd-area-link { text-align: center; margin: 16px 0 0; }
+.bd-area-link a { color: var(--teal-700); font-weight: 700; }
+.bd-ideas { background: linear-gradient(180deg, #fff 0%, #f6fbfa 100%); }
+.bd-cta { background: linear-gradient(120deg, #0d6366, #11807b); color: #fff; padding: 30px 0; }
+.bd-cta-inner { display: flex; align-items: center; justify-content: space-between; gap: 20px; flex-wrap: wrap; }
+.bd-cta h2 { margin: 0 0 4px; font-family: var(--font-head); font-size: 28px; color: #fff; }
+.bd-cta p { margin: 0; font-size: 16px; color: #e2f3f1; }
+.bd-cta-btns { display: flex; gap: 12px; flex-wrap: wrap; }
+.btn-outline-light { border: 2px solid rgba(255,255,255,.85); color: #fff; background: transparent; }
+.btn-outline-light:hover { background: rgba(255,255,255,.12); }
+@media (max-width: 640px) { .bd-cta-inner { text-align: center; justify-content: center; } .bd-cta-btns { justify-content: center; } }
