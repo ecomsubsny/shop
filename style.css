@@ -1108,3 +1108,5 @@ ul { list-style: none; }
 .btn-outline-light { border: 2px solid rgba(255,255,255,.85); color: #fff; background: transparent; }
 .btn-outline-light:hover { background: rgba(255,255,255,.12); }
 @media (max-width: 640px) { .bd-cta-inner { text-align: center; justify-content: center; } .bd-cta-btns { justify-content: center; } }
+.svc-copy { max-width: 900px; margin: 16px auto 0; }
+.svc-copy p { font-size: 16px; line-height: 1.7; color: #33434b; margin: 0 0 12px; }
