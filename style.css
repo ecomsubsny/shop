@@ -1089,3 +1089,4 @@ ul { list-style: none; }
   .cards-illus .card-media { aspect-ratio: 8 / 5; }
   .cards-illus .card-desc { min-height: 0; }
 }
+@media (min-width: 1001px) { .cards-illus { max-width: 830px; margin-left: auto; margin-right: auto; } }
