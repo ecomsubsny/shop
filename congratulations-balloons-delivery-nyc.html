@@ -29,7 +29,7 @@
   <link rel="stylesheet" href="vendor/fontawesome/css/fontawesome.min.css">
   <link rel="stylesheet" href="vendor/fontawesome/css/solid.min.css">
   <link rel="stylesheet" href="vendor/fontawesome/css/brands.min.css">
-  <link rel="stylesheet" href="style.css?v=20261214d">
+  <link rel="stylesheet" href="style.css?v=20261217a">
   <meta name="robots" content="index, follow"><!-- DRAFT: remove this line once the page copy is final -->
   <script type="application/ld+json">
 {
@@ -220,12 +220,6 @@
         <label class="field"><i class="fa-solid fa-envelope"></i><input name="email" type="email" placeholder="Email Address *" required></label>
         <label class="field"><i class="fa-solid fa-phone"></i><input name="phone" type="tel" placeholder="Phone Number *" required></label>
         <label class="field"><i class="fa-solid fa-calendar-days"></i><input name="date" type="text" placeholder="Event Date *" onfocus="this.type='date'" required></label>
-        <label class="field field-time"><i class="fa-solid fa-clock"></i>
-          <select name="time" required disabled>
-            <option value="" disabled>Select date first</option>
-          </select>
-          <i class="fa-solid fa-chevron-down select-caret"></i>
-        </label>
         <label class="field"><i class="fa-solid fa-location-dot"></i><input name="zip" type="text" inputmode="numeric" maxlength="5" placeholder="Delivery ZIP Code *" required></label>
         <label class="field field-wide"><i class="fa-solid fa-champagne-glasses"></i>
           <select name="occasion" required>
@@ -360,81 +354,7 @@
         </div>
         </div>
       </div>
-      <!-- ===== ONLINE BOOKING CALENDAR (connects to Google Calendar – see BOOKING-SETUP.md) ===== -->
-      <div class="booking-slot" id="book">
-      <div class="delivery-times" aria-label="Delivery times">
-        <div class="dt-item dt-standard"><i class="fa-solid fa-sun"></i><div><b>Standard Delivery</b><span>11 AM &ndash; 5 PM</span></div></div>
-        <div class="dt-item dt-extra"><i class="fa-solid fa-clock"></i><div><b>Extra Charges</b><span>7 AM &ndash; 11 AM &middot; 5 PM &ndash; 10 PM</span></div></div>
-        <div class="dt-item dt-night"><i class="fa-solid fa-moon"></i><div><b>Overnight 10 PM &ndash; 9 AM</b><span><a href="tel:+12123003597">Call</a> to discuss &middot; no answer? <a href="sms:+12123003597">Text us</a></span></div></div>
-      </div>
-      <div class="booking booking-inline">
-        <div class="booking-head">
-        <span class="booking-kicker"><i class="fa-solid fa-crown"></i> Reserve Your Time</span>
-        <h2>Book Congratulations Balloons Online</h2>
-        <p>Pick a date and time that suits you. Availability updates live, so a time that's already booked can't be booked twice.</p>
-      </div>
-
-      <div class="booking-card" id="booking-app">
-        <div class="bk-demo" hidden><i class="fa-solid fa-flask"></i> <b>Preview mode</b> – Google Calendar isn't connected yet, so availability is simulated and test bookings stay in your browser only.</div>
-
-        <ol class="bk-steps">
-          <li data-step="1"><span class="bk-step-dot">1</span><span class="bk-step-label">Date</span></li>
-          <li data-step="2"><span class="bk-step-dot">2</span><span class="bk-step-label">Time</span></li>
-          <li data-step="3"><span class="bk-step-dot">3</span><span class="bk-step-label">Details</span></li>
-          <li data-step="4"><span class="bk-step-dot"><i class="fa-solid fa-check"></i></span><span class="bk-step-label">Confirmed</span></li>
-        </ol>
-
-        <div class="bk-body">
-          <div class="bk-panel bk-cal">
-            <div class="bk-cal-head">
-              <button type="button" class="bk-nav" data-nav="-1" aria-label="Previous month"><i class="fa-solid fa-chevron-left"></i></button>
-              <p class="bk-month" aria-live="polite">&nbsp;</p>
-              <button type="button" class="bk-nav" data-nav="1" aria-label="Next month"><i class="fa-solid fa-chevron-right"></i></button>
-            </div>
-            <div class="bk-weekdays" aria-hidden="true"><span>Sun</span><span>Mon</span><span>Tue</span><span>Wed</span><span>Thu</span><span>Fri</span><span>Sat</span></div>
-            <div class="bk-days"></div>
-            <div class="bk-legend"><span><i class="bk-dot is-open"></i> Available</span><span><i class="bk-dot is-full"></i> Fully booked</span><span><i class="bk-dot is-selected"></i> Selected</span></div>
-          </div>
-          <div class="bk-panel bk-times">
-            <div class="bk-times-head">
-              <h3><i class="fa-regular fa-clock"></i> Select a Time</h3>
-              <p class="bk-date-label"></p>
-            </div>
-            <div class="bk-slots" aria-live="polite"></div>
-            <p class="bk-tz"><i class="fa-solid fa-earth-americas"></i> All times are New York time (ET)</p>
-          </div>
-        </div>
-
-        <form class="bk-form" hidden novalidate>
-          <div class="bk-form-top">
-            <button type="button" class="bk-back"><i class="fa-solid fa-arrow-left"></i> Change time</button>
-            <div class="bk-summary"></div>
-          </div>
-          <div class="bk-fields">
-            <label><span>Full name *</span><input name="name" required maxlength="80" autocomplete="name" placeholder="Your name"></label>
-            <label><span>Phone *</span><input name="phone" type="tel" required maxlength="30" autocomplete="tel" placeholder="+1 (___) ___-____"></label>
-            <label><span>Email *</span><input name="email" type="email" required maxlength="120" autocomplete="email" placeholder="you@example.com"></label>
-            <label><span>Service *</span><select name="service" required><option>Balloon Delivery</option><option>Balloon Decoration &amp; Installation</option><option>Balloon Arch / Column Setup</option><option>Corporate Event Balloons</option><option>Consultation Call</option></select></label>
-            <label class="bk-wide"><span>Delivery address *</span><input name="address" required maxlength="200" autocomplete="street-address" placeholder="Street, apartment / suite, building or venue name"></label>
-            <label><span>ZIP code *</span><input name="zip" required inputmode="numeric" pattern="\d{5}" maxlength="5" autocomplete="postal-code" placeholder="10001"></label>
-            <label class="bk-wide"><span>Notes</span><textarea name="notes" rows="3" maxlength="1000" placeholder="Occasion, colors, balloon count, building access…"></textarea></label>
-            <label class="bk-hp" aria-hidden="true">Website<input name="website" tabindex="-1" autocomplete="off"></label>
-          </div>
-          <div class="bk-msg" role="alert" hidden></div>
-          <button type="submit" class="bk-submit"><span>Confirm Booking</span><i class="fa-solid fa-arrow-right"></i></button>
-          <p class="bk-fine"><i class="fa-solid fa-lock"></i> Your details are only used to arrange your booking.</p>
-        </form>
-
-        <div class="bk-done" hidden>
-          <div class="bk-done-icon"><i class="fa-solid fa-check"></i></div>
-          <p class="bk-done-title">Booking Received!</p>
-          <p class="bk-done-text"></p>
-          <ul class="bk-done-summary"></ul>
-          <button type="button" class="bk-again"><i class="fa-solid fa-plus"></i> Make another booking</button>
-        </div>
-      </div>
-      </div>
-      </div>
+      
       <div class="info-stack info-stack-below">
         <div class="info-panel info-panel-teal" id="what-you-need-to-know">
           <h3 class="info-panel-head"><i class="fa-solid fa-circle-info"></i> What You Need to Know</h3>
@@ -631,8 +551,7 @@
 
 <script src="script.js?v=20261210g"></script>
 <script>window.NYC_BOOKING = { apiUrl: "https://script.google.com/macros/s/AKfycbw4E6CPn3Hrt7q311yYcGEWZ2jAFNgPimT4L_j9SwS-P-3N7gELKY3wLbZN1IOuRcw/exec" }; /* Google Apps Script web app – see BOOKING-SETUP.md */</script>
-<script src="booking.js?v=4"></script>
-<script src="inquiry.js?v=5"></script>
+<script src="inquiry.js?v=6"></script>
 
 </body>
 </html>
