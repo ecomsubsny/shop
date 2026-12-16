@@ -33,7 +33,7 @@
   dateEl.min = today; dateEl.max = addDays(today, DAYS);   // applied when the field turns into a date picker on focus
   zipEl.addEventListener('input', function () { this.value = this.value.replace(/\D/g, '').slice(0, 5); });
 
-  function setTimeOptions(html, enabled) { timeEl.innerHTML = html; timeEl.disabled = !enabled; }
+  function setTimeOptions(html, enabled) { if (!timeEl) return; timeEl.innerHTML = html; timeEl.disabled = !enabled; }
 
   function loadTimes(d, keepMsg) {
     if (!keepMsg) say('');
@@ -150,7 +150,7 @@
     var fd = new FormData(form);
     var data = {
       action: 'book', source: 'inquiry',
-      date: fd.get('date'), time: fd.get('time'),
+      date: fd.get('date'), time: fd.get('time') || '',
       name: fd.get('name'), email: fd.get('email'), phone: fd.get('phone'),
       zip: fd.get('zip'), service: fd.get('occasion'), placement: fd.getAll('placement').join(' & '),
       address: '', notes: fd.get('message') || ''
@@ -185,8 +185,8 @@
     var box = document.createElement('div');
     box.className = 'inq-done';
     box.innerHTML = '<div class="inq-done-icon"><i class="fa-solid fa-check"></i></div>' +
-      '<h3>Inquiry Received – Time Reserved!</h3>' +
-      '<p><b>' + longDate(d.date) + '</b> at <b>' + time12(d.time) + ' (ET)</b><br>' + esc(d.service) + (d.placement ? ' · ' + esc(d.placement) : '') + ' · ZIP ' + esc(d.zip) +
+      '<h3>Inquiry Received!</h3>' +
+       '<p><b>' + longDate(d.date) + '</b>' + (d.time ? ' at <b>' + time12(d.time) + ' (ET)</b>' : '') + '<br>' + esc(d.service) + (d.placement ? ' · ' + esc(d.placement) : '') + ' · ZIP ' + esc(d.zip) +
       (d.fileName ? '<br><i class="fa-solid fa-paperclip"></i> ' + esc(d.fileName) : '') + '</p>' +
       '<p class="inq-done-sub">A calendar invite was sent to ' + esc(d.email) + '. Our team will contact you shortly to confirm the details.</p>' +
       '<button type="button" class="btn btn-teal inq-again">Send another inquiry</button>';
