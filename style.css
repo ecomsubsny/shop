@@ -836,3 +836,16 @@ ul { list-style: none; }
 @media (max-width: 640px) { .bd-cta-inner { text-align: center; justify-content: center; } .bd-cta-btns { justify-content: center; } }
 .svc-copy { max-width: 900px; margin: 16px auto 0; }
 .svc-copy p { font-size: 16px; line-height: 1.7; color: #33434b; margin: 0 0 12px; }
+
+/* Balloon Column centered like arch cards; info panels full width below */
+.price-row-split { display: block; }
+.price-row-split .price-group { align-items: center; }
+.price-row-split .pricing { grid-template-columns: minmax(0, 330px); justify-content: center; width: 100%; flex: none; }
+.price-row-split .price-card { height: auto; }
+.price-row-split .price-head { flex: none; }
+.price-row-split .price-head img { flex: none; min-height: 0; aspect-ratio: 4 / 3; }
+.price-row-split .info-stack { margin-top: 28px; width: 100%; }
+@media (max-width: 640px) {
+  .price-row-split .pricing { grid-template-columns: minmax(0, 420px); }
+  .price-row-split .info-stack { margin-top: 18px; }
+}
