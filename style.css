@@ -874,3 +874,41 @@ ul { list-style: none; }
 .gal-prev { left: 10px; top: 50%; transform: translateY(-50%); }
 .gal-next { right: 10px; top: 50%; transform: translateY(-50%); }
 @media (max-width: 640px) { .gal-box { padding: 60px 8px; } .gal-prev, .gal-next { top: auto; bottom: 14px; transform: none; } .gal-prev { left: 30%; } .gal-next { right: 30%; } }
+
+/* ===== Home page article content (prose blocks, guide, tables) ===== */
+.prose { max-width: 980px; margin: 26px auto 0; font-size: 15.5px; line-height: 1.7; color: #2a3a45; text-align: left; }
+.prose > :first-child { margin-top: 0; }
+.prose p { margin: 0 0 12px; }
+.prose h3 { font-family: var(--font-head); font-weight: 800; font-size: 23px; line-height: 1.2; color: var(--navy); margin: 28px 0 10px; padding-left: 12px; border-left: 4px solid var(--teal-500); }
+.prose h4 { font-family: var(--font-head); font-weight: 800; font-size: 18px; line-height: 1.25; color: var(--teal-800); margin: 18px 0 6px; }
+.prose ul, .prose ol { margin: 0 0 14px; padding-left: 24px; }
+.prose ul { list-style: disc; }
+.prose ol { list-style: decimal; }
+.prose li { margin: 0 0 6px; }
+.prose li::marker { color: var(--teal-600); font-weight: 700; }
+.prose strong { color: var(--navy); }
+.prose a { color: var(--teal-700); font-weight: 600; text-decoration: underline; text-decoration-color: rgba(17, 120, 122, .35); text-underline-offset: 3px; }
+.prose a:hover { color: var(--teal-900); text-decoration-color: currentColor; }
+.prose-lead { font-size: 16.5px; }
+.table-wrap { overflow-x: auto; margin: 6px 0 18px; border: 1px solid #dfeaea; border-radius: 14px; box-shadow: 0 8px 20px rgba(16, 40, 50, .06); }
+.prose-table { width: 100%; border-collapse: collapse; font-size: 14.5px; line-height: 1.5; background: #fff; }
+.prose-table th { background: linear-gradient(180deg, var(--teal-600), var(--teal-700)); color: #fff; text-align: left; padding: 11px 14px; font-family: var(--font-head); font-size: 15px; }
+.prose-table th strong { color: #fff; }
+.prose-table td { padding: 10px 14px; border-top: 1px solid #e6eeee; vertical-align: top; }
+.prose-table tbody tr:nth-child(even) td { background: #f5fafa; }
+.guide-toc { max-width: 980px; margin: 18px auto 0; background: #f4fbfa; border: 1px solid #d8ecea; border-radius: 16px; padding: 16px 20px; }
+.guide-toc-title { font-family: var(--font-head); font-weight: 800; font-size: 17px; color: var(--navy); margin-bottom: 8px; }
+.guide-toc-title i { color: var(--teal-600); margin-right: 6px; }
+.guide-toc ul { list-style: none; columns: 3 220px; column-gap: 22px; }
+.guide-toc li { break-inside: avoid; margin: 0 0 6px; font-size: 14px; }
+.guide-toc a { color: var(--teal-700); font-weight: 600; }
+.guide-toc a:hover { text-decoration: underline; }
+.prose-guide .guide-part { scroll-margin-top: 90px; }
+.prose-guide .guide-part + .guide-part { border-top: 1px dashed #d6e3e3; margin-top: 8px; }
+.nyc-guide .guide-cta { margin-top: 30px; }
+.footer .footer-title { font-family: var(--font-head); font-weight: 800; font-size: 14px; margin-bottom: 4px; }
+@media (max-width: 640px) {
+  .prose { font-size: 15px; }
+  .prose h3 { font-size: 20px; }
+  .guide-toc ul { columns: 1; }
+}
