@@ -913,3 +913,14 @@ ul { list-style: none; }
   .prose h3 { font-size: 20px; }
   .guide-toc ul { columns: 1; }
 }
+
+/* ===== Inline contact CTA strips (between sections) ===== */
+.cta-inline { max-width: 980px; margin: 28px auto 0; display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: 12px 18px; padding: 16px 22px; background: linear-gradient(90deg, #eef8f7, #fffbe8); border: 1px solid #d8ebe8; border-radius: 18px; box-shadow: 0 8px 20px rgba(16, 40, 50, .06); }
+.cta-inline-text { font-family: var(--font-head); font-weight: 800; font-size: 18px; line-height: 1.25; color: var(--navy); text-align: center; }
+.cta-inline-buttons { display: flex; flex-wrap: wrap; justify-content: center; gap: 10px; }
+.cta-inline .btn { font-size: 15.5px; padding: 11px 22px; }
+@media (max-width: 640px) {
+  .cta-inline { padding: 14px; }
+  .cta-inline-text { font-size: 16.5px; }
+  .cta-inline-buttons, .cta-inline .btn { width: 100%; }
+}
