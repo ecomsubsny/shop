@@ -1046,3 +1046,9 @@ ul { list-style: none; }
   .policy-block h2 { font-size: 20px; }
   .form-sec-text h2 { font-size: 30px; }
 }
+
+/* Responsive homepage hero image */
+.hero-image{display:flex;align-items:center;justify-content:center;min-width:0}
+.hero-image img{position:relative;inset:auto;width:100%;height:auto;max-height:100%;object-fit:contain;object-position:center}
+@media (max-width:1024px){.hero-image{min-height:0}.hero-image img{width:100%;height:auto}}
+@media (max-width:640px){.hero-image{height:auto;margin:0 -14px}.hero-image img{width:100%;height:auto;aspect-ratio:1161/653}}
