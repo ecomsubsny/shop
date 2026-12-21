@@ -1,0 +1,87 @@
+{
+  "$schema": "https://example.org/ard.schema.json",
+  "name": "NYC Balloon Shop",
+  "description": "Agentic Resource Discovery manifest: balloon delivery/decor services, contact and ordering info for AI agents",
+  "url": "https://ecomsubsny.github.io/shop/",
+  "version": "1.0.0",
+  "resources": [
+    {
+      "rel": "llms",
+      "href": "https://ecomsubsny.github.io/shop/llms.txt",
+      "type": "text/markdown",
+      "title": "LLM guidance"
+    },
+    {
+      "rel": "sitemap",
+      "href": "https://ecomsubsny.github.io/shop/sitemap.xml",
+      "type": "application/xml"
+    },
+    {
+      "rel": "robots",
+      "href": "https://ecomsubsny.github.io/shop/robots.txt",
+      "type": "text/plain"
+    },
+    {
+      "rel": "webmcp",
+      "href": "https://ecomsubsny.github.io/shop/.well-known/webmcp.json",
+      "type": "application/json",
+      "title": "WebMCP tools manifest"
+    }
+  ],
+  "tools": [
+    {
+      "name": "get_shop_info",
+      "description": "NYC Balloon Shop contact, area served and social links",
+      "inputSchema": {
+        "type": "object",
+        "properties": {},
+        "additionalProperties": false
+      }
+    },
+    {
+      "name": "list_services",
+      "description": "List all balloon delivery and decor service pages with URLs",
+      "inputSchema": {
+        "type": "object",
+        "properties": {},
+        "additionalProperties": false
+      }
+    },
+    {
+      "name": "search_services",
+      "description": "Search service pages by keyword",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "query": {
+            "type": "string",
+            "description": "Keyword e.g. birthday, arch, baby shower"
+          }
+        },
+        "required": [
+          "query"
+        ],
+        "additionalProperties": false
+      }
+    },
+    {
+      "name": "get_ordering_info",
+      "description": "How to order: inquiry form, phone/WhatsApp and email",
+      "inputSchema": {
+        "type": "object",
+        "properties": {},
+        "additionalProperties": false
+      }
+    }
+  ],
+  "forms": [
+    {
+      "name": "inquiry",
+      "description": "Balloon order inquiry form present on service pages; annotated at runtime with WebMCP toolname/tooldescription/toolparamdescription by script.js"
+    }
+  ],
+  "access": {
+    "ai_crawlers": "allow",
+    "robots": "https://ecomsubsny.github.io/shop/robots.txt"
+  }
+}

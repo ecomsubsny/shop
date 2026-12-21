@@ -1,0 +1,52 @@
+{
+  "name": "NYC Balloon Shop",
+  "description": "WebMCP tools for NYC Balloon Shop balloon delivery and decor in Manhattan",
+  "url": "https://ecomsubsny.github.io/shop/",
+  "tools": [
+    {
+      "name": "get_shop_info",
+      "description": "NYC Balloon Shop contact, area served and social links",
+      "inputSchema": {
+        "type": "object",
+        "properties": {},
+        "additionalProperties": false
+      }
+    },
+    {
+      "name": "list_services",
+      "description": "List all balloon delivery and decor service pages with URLs",
+      "inputSchema": {
+        "type": "object",
+        "properties": {},
+        "additionalProperties": false
+      }
+    },
+    {
+      "name": "search_services",
+      "description": "Search service pages by keyword",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "query": {
+            "type": "string",
+            "description": "Keyword e.g. birthday, arch, baby shower"
+          }
+        },
+        "required": [
+          "query"
+        ],
+        "additionalProperties": false
+      }
+    },
+    {
+      "name": "get_ordering_info",
+      "description": "How to order: inquiry form, phone/WhatsApp and email",
+      "inputSchema": {
+        "type": "object",
+        "properties": {},
+        "additionalProperties": false
+      }
+    }
+  ],
+  "ard": "https://ecomsubsny.github.io/shop/.well-known/ard.json"
+}
