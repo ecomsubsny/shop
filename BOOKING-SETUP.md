@@ -56,3 +56,29 @@ The hero inquiry form (`#inquiry`) uses the same backend: picking a date loads t
 
 ## Blocking time manually
 Add any event to the calendar (for example "Closed" or "Fully booked") and those times disappear from the website automatically.
+
+## Inquiry form -> Sheet + email (Party Balloons formula, NYC shop only)
+
+The inquiry form on every page now sends `action:"inquiry"` with the full
+source page URL. The backend (`google-apps-script/Code.gs`):
+
+- writes the query to the Sheet **"NYC Balloon Shop Customer Inquiries"**
+  in the Drive of **nycballoonshop@gmail.com** (tab `Inquiries`, same 12
+  columns as the Party Balloons Sheet, newest row on top, source page in
+  column B). The Sheet is auto-created on the first inquiry if missing.
+- emails the query to **nycballoonshop@gmail.com** only, with the source
+  page in the subject and body. No other website/email is touched.
+- links the attached design photo from that account's Drive folder.
+
+### One-time redeploy (needed once, ~2 minutes, same URL)
+The live web app still runs the old code until this is done:
+1. Sign in to Google as **nycballoonshop@gmail.com**, open
+   https://script.google.com and open the "NYC Balloon Shop Booking" project.
+2. Replace all code with `google-apps-script/Code.gs` from this repository, Save.
+3. Run **testSetup** once and Allow the permissions (Sheets/Drive/Gmail).
+   The log shows the Inquiry Sheet link.
+4. **Deploy -> Manage deployments -> Edit (pencil) -> Version: New version
+   -> Deploy.** The `/exec` URL stays the same, nothing on the website changes.
+5. Test: submit the form on https://nycballoonshop.com/ - a row appears at
+   the top of the Sheet and an email arrives at nycballoonshop@gmail.com,
+   both naming the source page.

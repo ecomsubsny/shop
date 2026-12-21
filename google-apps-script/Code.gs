@@ -25,7 +25,9 @@ const CONFIG = {
   UPLOAD_FOLDER_NAME: 'NYC Balloon Shop – Customer Files', // Google Drive folder for customer attachments
   UPLOAD_MAX_GB: 5,                  // safety cap per file (videos are fine)
   UPLOADS_PER_HOUR: 60,              // abuse guard: max uploads started per hour
-  EMAIL_ATTACH_MAX_MB: 15            // files up to this size are also attached to the notification email
+  EMAIL_ATTACH_MAX_MB: 15,           // files up to this size are also attached to the notification email
+  INQUIRY_SHEET_TITLE: 'NYC Balloon Shop Customer Inquiries', // Sheet auto-created in this account's Drive
+  INQUIRY_TAB: 'Inquiries'
 };
 
 const SERVICES = [
@@ -52,7 +54,14 @@ function doGet(e) {
 
 function doPost(e) {
   try {
-    const data = JSON.parse((e && e.postData && e.postData.contents) || '{}');
+    let data = {};
+    try { data = JSON.parse((e && e.postData && e.postData.contents) || '{}'); } catch (err) { data = {}; }
+    // Party Balloons formula: a plain form-encoded POST (no JSON action)
+    // is also accepted as an inquiry, same fields as the other websites.
+    if (!data.action && e && e.parameter && (e.parameter.name || e.parameter.email)) {
+      data = Object.assign({ action: 'inquiry' }, e.parameter);
+    }
+    if (data.action === 'inquiry') return json_(inquiry_(data));
     if (data.action === 'book') return json_(book_(data));
     if (data.action === 'upload_start') return json_(uploadStart_(data));
     if (data.action === 'upload_chunk') return json_(uploadChunk_(data));
@@ -60,6 +69,114 @@ function doPost(e) {
   } catch (err) {
     return json_({ ok: false, error: 'server', message: String(err) });
   }
+}
+
+
+/* ---------------- Inquiry form -> Sheet + email (Party Balloons formula) ----------------
+ * Same system as the Party Balloons websites, but ONLY for NYC Balloon Shop:
+ *  - Row in "NYC Balloon Shop Customer Inquiries" Sheet in THIS account's
+ *    Drive (nycballoonshop@gmail.com), tab "Inquiries", newest first.
+ *    The Sheet is auto-created on the first inquiry if it does not exist.
+ *  - Email to nycballoonshop@gmail.com naming the source page.
+ *  - Attachment (already uploaded to this account's Drive) linked in both;
+ *    a base64 design_data photo is also accepted and saved to Drive.
+ * Columns match the Party Balloons Sheet exactly:
+ * Timestamp | Source page | Name | Email | Phone | Event date |
+ * Delivery ZIP | Occasion | Balloons | Message | Design photo link | Email sent?
+ */
+const INQUIRY_HEADERS = ['Timestamp','Source page','Name','Email','Phone','Event date','Delivery ZIP','Occasion','Balloons','Message','Design photo link','Email sent?'];
+
+function inquirySheet_() {
+  const props = PropertiesService.getScriptProperties();
+  let ss = null;
+  const id = props.getProperty('INQUIRY_SHEET_ID');
+  if (id) { try { ss = SpreadsheetApp.openById(id); } catch (err) { ss = null; } }
+  if (!ss) {
+    const found = DriveApp.getFilesByName(CONFIG.INQUIRY_SHEET_TITLE);
+    while (found.hasNext()) {
+      const f = found.next();
+      if (f.getMimeType() === MimeType.GOOGLE_SHEETS && !f.isTrashed()) { ss = SpreadsheetApp.openById(f.getId()); break; }
+    }
+  }
+  if (!ss) ss = SpreadsheetApp.create(CONFIG.INQUIRY_SHEET_TITLE);
+  props.setProperty('INQUIRY_SHEET_ID', ss.getId());
+  let sheet = ss.getSheetByName(CONFIG.INQUIRY_TAB);
+  if (!sheet) sheet = ss.insertSheet(CONFIG.INQUIRY_TAB);
+  if (sheet.getLastRow() === 0) {
+    sheet.getRange(1, 1, 1, INQUIRY_HEADERS.length).setValues([INQUIRY_HEADERS]).setFontWeight('bold');
+    sheet.setFrozenRows(1);
+  }
+  return sheet;
+}
+
+function inquiry_(d) {
+  // Honeypot spam filter (same as Party Balloons): drop silently.
+  if (String(d.website || '').trim() !== '') return { ok: true };
+  const clean = function (v, max) { return String(v || '').trim().slice(0, max || 500); };
+  const q = {
+    source_page: clean(d.source_page || d.page || d.source, 300),
+    name: clean(d.name, 120), email: clean(d.email, 160),
+    phone: clean(d.cell_phone || d.phone, 40),
+    event_date: clean(d.event_date || d.date, 40),
+    delivery_zip: clean(d.delivery_zip || d.zip, 20),
+    occasion: clean(d.occasion || d.service, 120),
+    balloons: clean(Array.isArray(d['balloons[]']) ? d['balloons[]'].join(', ') : (d.balloons || d.placement), 200),
+    message: clean(d.message || d.notes, 3000)
+  };
+  if (!q.name && !q.email && !q.phone) return { ok: false, error: 'missing_fields' };
+
+  // Design photo / attachment link
+  let photoLink = '';
+  try {
+    if (d.upload && d.upload.url) {
+      const up = finishedUpload_(String(d.upload.url), Number(d.upload.size) || 0);
+      if (!up) return { ok: false, error: 'upload_failed' };
+      photoLink = up.getUrl();
+      try { up.setSharing(DriveApp.Access.ANYONE_WITH_LINK, DriveApp.Permission.VIEW); } catch (err) {}
+    } else if (d.design_data) {
+      const m = String(d.design_data).match(/^data:([^;]+);base64,(.*)$/);
+      if (m) {
+        const blob = Utilities.newBlob(Utilities.base64Decode(m[2]), m[1], clean(d.design_name, 120) || 'design');
+        const folder = getOrCreateFolder_('Customer Inquiry Designs');
+        const file = folder.createFile(blob);
+        file.setSharing(DriveApp.Access.ANYONE_WITH_LINK, DriveApp.Permission.VIEW);
+        photoLink = file.getUrl();
+      }
+    }
+  } catch (err) { photoLink = 'photo upload failed: ' + err.message; }
+
+  const row = [new Date(), q.source_page, q.name, q.email, q.phone, q.event_date,
+               q.delivery_zip, q.occasion, q.balloons, q.message, photoLink, ''];
+  const sheet = inquirySheet_();
+  sheet.insertRowAfter(1);  // newest inquiry on top, older ones move down
+  sheet.getRange(2, 1, 1, row.length).setValues([row]);
+
+  try {
+    MailApp.sendEmail({
+      to: CONFIG.NOTIFY_EMAIL,  // nycballoonshop@gmail.com only
+      replyTo: q.email || CONFIG.NOTIFY_EMAIL,
+      subject: 'New inquiry (' + (q.source_page || 'nycballoonshop.com') + ') — ' + (q.name || 'no name'),
+      body:
+        'Name: ' + q.name + '\n' +
+        'Email: ' + q.email + '\n' +
+        'Phone: ' + q.phone + '\n' +
+        'Event date: ' + q.event_date + '\n' +
+        'Delivery ZIP: ' + q.delivery_zip + '\n' +
+        'Occasion: ' + q.occasion + '\n' +
+        'Balloons: ' + q.balloons + '\n' +
+        'Message: ' + q.message + '\n' +
+        'Design photo: ' + (photoLink || 'none') + '\n' +
+        'Source page: ' + q.source_page
+    });
+    row[11] = 'yes';
+  } catch (err) { row[11] = 'email failed: ' + err.message; }
+  sheet.getRange(2, 12).setValue(row[11]);
+  return { ok: true, email: row[11] };
+}
+
+function getOrCreateFolder_(name) {
+  const found = DriveApp.getFoldersByName(name);
+  return found.hasNext() ? found.next() : DriveApp.createFolder(name);
 }
 
 /* ---------------- Availability ---------------- */
@@ -313,5 +430,6 @@ function testSetup() {
   const r = getAvailability_(today, addDays_(today, 2));
   Logger.log('Calendar: ' + getCalendar_().getName());
   Logger.log('Upload folder: ' + uploadFolder_().getUrl());
+  Logger.log('Inquiry Sheet: ' + inquirySheet_().getParent().getUrl());
   Logger.log(JSON.stringify(r.days, null, 1));
 }
