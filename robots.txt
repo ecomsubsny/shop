@@ -808,7 +808,7 @@ Allow: /
 User-agent: EurasianPatentOrganization
 Allow: /
 
-Sitemap: https://ecomsubsny.github.io/shop/sitemap.xml
-# AI / LLM guidance: https://ecomsubsny.github.io/shop/llms.txt
-# WebMCP manifest: https://ecomsubsny.github.io/shop/.well-known/webmcp.json
-# ARD manifest: https://ecomsubsny.github.io/shop/.well-known/ard.json
+Sitemap: https://nycballoonshop.com/sitemap.xml
+# AI / LLM guidance: https://nycballoonshop.com/llms.txt
+# WebMCP manifest: https://nycballoonshop.com/.well-known/webmcp.json
+# ARD manifest: https://nycballoonshop.com/.well-known/ard.json
