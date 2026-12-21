@@ -1,7 +1,7 @@
 {
   "name": "NYC Balloon Shop",
   "description": "WebMCP tools for NYC Balloon Shop balloon delivery and decor in Manhattan",
-  "url": "https://ecomsubsny.github.io/shop/",
+  "url": "https://nycballoonshop.com/",
   "tools": [
     {
       "name": "get_shop_info",
@@ -48,5 +48,5 @@
       }
     }
   ],
-  "ard": "https://ecomsubsny.github.io/shop/.well-known/ard.json"
+  "ard": "https://nycballoonshop.com/.well-known/ard.json"
 }
