@@ -1,87 +1,49 @@
 {
-  "$schema": "https://example.org/ard.schema.json",
-  "name": "NYC Balloon Shop",
-  "description": "Agentic Resource Discovery manifest: balloon delivery/decor services, contact and ordering info for AI agents",
-  "url": "https://nycballoonshop.com/",
-  "version": "1.0.0",
-  "resources": [
+  "entries": [
     {
-      "rel": "llms",
-      "href": "https://nycballoonshop.com/llms.txt",
-      "type": "text/markdown",
-      "title": "LLM guidance"
-    },
-    {
-      "rel": "sitemap",
-      "href": "https://nycballoonshop.com/sitemap.xml",
-      "type": "application/xml"
-    },
-    {
-      "rel": "robots",
-      "href": "https://nycballoonshop.com/robots.txt",
-      "type": "text/plain"
-    },
-    {
-      "rel": "webmcp",
-      "href": "https://nycballoonshop.com/.well-known/webmcp.json",
+      "identifier": "urn:air:nycballoonshop.com:webmcp:tools",
+      "displayName": "NYC Balloon Shop WebMCP Tools",
       "type": "application/json",
-      "title": "WebMCP tools manifest"
-    }
-  ],
-  "tools": [
-    {
-      "name": "get_shop_info",
-      "description": "NYC Balloon Shop contact, area served and social links",
-      "inputSchema": {
-        "type": "object",
-        "properties": {},
-        "additionalProperties": false
-      }
+      "url": "https://nycballoonshop.com/.well-known/webmcp.json",
+      "description": "WebMCP tools manifest: get_shop_info, list_services, search_services and get_ordering_info for balloon delivery and decor in Manhattan, New York City.",
+      "representativeQueries": [
+        "What balloon delivery services does NYC Balloon Shop offer in Manhattan?",
+        "How do I order a balloon arch or garland from NYC Balloon Shop?",
+        "What is NYC Balloon Shop's phone number and area served?",
+        "Find birthday and baby shower balloon services in New York City"
+      ],
+      "capabilities": ["balloon-delivery", "balloon-decor", "event-services", "ordering-info"],
+      "tags": ["balloons", "manhattan", "new-york-city", "events"],
+      "version": "1.0.0"
     },
     {
-      "name": "list_services",
-      "description": "List all balloon delivery and decor service pages with URLs",
-      "inputSchema": {
-        "type": "object",
-        "properties": {},
-        "additionalProperties": false
-      }
+      "identifier": "urn:air:nycballoonshop.com:llms:guidance",
+      "displayName": "NYC Balloon Shop llms.txt",
+      "type": "text/markdown",
+      "url": "https://nycballoonshop.com/llms.txt",
+      "description": "LLM guidance with shop contact details, Manhattan service area and links to all balloon service pages.",
+      "representativeQueries": [
+        "List all NYC Balloon Shop service pages",
+        "How can I contact NYC Balloon Shop for a balloon order?",
+        "Which areas does NYC Balloon Shop deliver balloons to?"
+      ],
+      "capabilities": ["site-guidance", "service-catalog"],
+      "tags": ["llms.txt", "balloons", "manhattan"],
+      "version": "1.0.0"
     },
     {
-      "name": "search_services",
-      "description": "Search service pages by keyword",
-      "inputSchema": {
-        "type": "object",
-        "properties": {
-          "query": {
-            "type": "string",
-            "description": "Keyword e.g. birthday, arch, baby shower"
-          }
-        },
-        "required": [
-          "query"
-        ],
-        "additionalProperties": false
-      }
-    },
-    {
-      "name": "get_ordering_info",
-      "description": "How to order: inquiry form, phone/WhatsApp and email",
-      "inputSchema": {
-        "type": "object",
-        "properties": {},
-        "additionalProperties": false
-      }
+      "identifier": "urn:air:nycballoonshop.com:sitemap:pages",
+      "displayName": "NYC Balloon Shop Sitemap",
+      "type": "application/xml",
+      "url": "https://nycballoonshop.com/sitemap.xml",
+      "description": "Sitemap of all NYC Balloon Shop pages for crawlers and AI agents.",
+      "representativeQueries": [
+        "What pages are on nycballoonshop.com?",
+        "Find the balloon arch service page on NYC Balloon Shop"
+      ],
+      "capabilities": ["site-discovery"],
+      "tags": ["sitemap", "balloons"],
+      "version": "1.0.0"
     }
-  ],
-  "forms": [
-    {
-      "name": "inquiry",
-      "description": "Balloon order inquiry form present on service pages; annotated at runtime with WebMCP toolname/tooldescription/toolparamdescription by script.js"
-    }
-  ],
-  "access": {
-    "ai_crawlers": "allow",
-    "robots": "https://nycballoonshop.com/robots.txt"
-  }
+  ]
 }
