@@ -232,7 +232,7 @@ ul { list-style: none; }
 .contact-list li { display: flex; gap: 8px; align-items: center; font-size: 10.5px; }
 .contact-list i { width: 14px; color: var(--yellow); }
 .footer-follow { text-align: center; }
-.socials { display: flex; justify-content: center; gap: 14px; font-size: 20px; margin: 4px 0 10px; }
+.socials { display: flex; flex-wrap: wrap; justify-content: center; gap: 10px 16px; font-size: 19px; margin: 4px auto 12px; max-width: 130px; }
 .socials a:hover { color: var(--yellow); }
 .footer-follow .btn { font-size: 13px; padding: 6px 16px; }
 .footer-bottom { background: var(--teal-900); border-top: 1px solid rgba(255,255,255,.15); }
