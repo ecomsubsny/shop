@@ -25,10 +25,10 @@
   <meta name="theme-color" content="#11807b">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700;800&family=Pacifico&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="vendor/fontawesome/css/fontawesome.min.css">
-  <link rel="stylesheet" href="vendor/fontawesome/css/solid.min.css">
-  <link rel="stylesheet" href="vendor/fontawesome/css/brands.min.css">
+  <link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700;800&family=Pacifico&display=swap" onload="this.onload=null;this.rel='stylesheet'"><noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700;800&family=Pacifico&display=swap"></noscript>
+  <link rel="preload" as="style" href="vendor/fontawesome/css/fontawesome.min.css" onload="this.onload=null;this.rel='stylesheet'"><noscript><link rel="stylesheet" href="vendor/fontawesome/css/fontawesome.min.css"></noscript>
+  <link rel="preload" as="style" href="vendor/fontawesome/css/solid.min.css" onload="this.onload=null;this.rel='stylesheet'"><noscript><link rel="stylesheet" href="vendor/fontawesome/css/solid.min.css"></noscript>
+  <link rel="preload" as="style" href="vendor/fontawesome/css/brands.min.css" onload="this.onload=null;this.rel='stylesheet'"><noscript><link rel="stylesheet" href="vendor/fontawesome/css/brands.min.css"></noscript>
   <link rel="stylesheet" href="style.css?v=20261221d">
   <meta name="robots" content="index, follow">
   <script type="application/ld+json">
@@ -543,7 +543,7 @@
 <footer class="footer" id="contact">
   <div class="container footer-grid">
     <div class="footer-brand">
-      <a href="./" class="logo logo-light" aria-label="NYC Balloon Shop home" target="_blank" rel="noopener noreferrer"><img src="images/logo-light.avif?v=20261221a" alt="NYC Balloon Shop" width="493" height="185" class="logo-img"></a>
+      <a href="./" class="logo logo-light" aria-label="NYC Balloon Shop home" target="_blank" rel="noopener noreferrer"><img src="images/logo-light.avif?v=20261221a" alt="NYC Balloon Shop" width="493" height="185" class="logo-img" loading="lazy" decoding="async"></a>
       <p>NYC Balloon Shop &ndash; Balloon Delivery &amp; Event Decoration<br>in New York City</p>
     </div>
 
@@ -613,10 +613,10 @@
   </div>
 </footer>
 
-<script src="script.js?v=20261210g"></script>
+<script src="script.js?v=20261210g" defer></script>
 <script>window.NYC_BOOKING = { apiUrl: "https://script.google.com/macros/s/AKfycbw4E6CPn3Hrt7q311yYcGEWZ2jAFNgPimT4L_j9SwS-P-3N7gELKY3wLbZN1IOuRcw/exec" }; /* Google Apps Script web app – see BOOKING-SETUP.md */</script>
 <script src="gallery.js?v=2" defer></script>
-<script src="inquiry.js?v=6"></script>
+<script src="inquiry.js?v=6" defer></script>
 
 </body>
 </html>
