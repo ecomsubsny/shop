@@ -1,4 +1,6 @@
-# NYC Balloon Shop - all crawlers and AI agents are welcome
+# NYC Balloon Shop - all crawlers, AI agents and bots are welcome
+# Explicit Allow for every known AI crawler, search bot and assistant worldwide
+
 User-agent: *
 Allow: /
 
@@ -11,7 +13,19 @@ Allow: /
 User-agent: ChatGPT-User
 Allow: /
 
+User-agent: ChatGPT
+Allow: /
+
+User-agent: OpenAI
+Allow: /
+
+User-agent: Operator
+Allow: /
+
 User-agent: ClaudeBot
+Allow: /
+
+User-agent: Claude
 Allow: /
 
 User-agent: Claude-User
@@ -35,7 +49,25 @@ Allow: /
 User-agent: GoogleOther
 Allow: /
 
+User-agent: GoogleOther-Image
+Allow: /
+
 User-agent: Googlebot
+Allow: /
+
+User-agent: Google-CloudVertexBot
+Allow: /
+
+User-agent: Google-InspectionTool
+Allow: /
+
+User-agent: Storebot-Google
+Allow: /
+
+User-agent: AdsBot-Google
+Allow: /
+
+User-agent: Mediapartners-Google
 Allow: /
 
 User-agent: Applebot
@@ -53,6 +85,9 @@ Allow: /
 User-agent: cohere-training-data-crawler
 Allow: /
 
+User-agent: Cohere
+Allow: /
+
 User-agent: Meta-ExternalAgent
 Allow: /
 
@@ -60,6 +95,12 @@ User-agent: Meta-ExternalFetcher
 Allow: /
 
 User-agent: FacebookBot
+Allow: /
+
+User-agent: Meta
+Allow: /
+
+User-agent: HatchFeed
 Allow: /
 
 User-agent: Amazonbot
@@ -86,16 +127,43 @@ Allow: /
 User-agent: Omgilibot
 Allow: /
 
+User-agent: Omgili
+Allow: /
+
 User-agent: Webzio-Extended
 Allow: /
 
 User-agent: DuckAssistBot
 Allow: /
 
+User-agent: DuckDuckBot
+Allow: /
+
 User-agent: MistralAI-User
 Allow: /
 
+User-agent: MistralAI
+Allow: /
+
 User-agent: Bingbot
+Allow: /
+
+User-agent: BingPreview
+Allow: /
+
+User-agent: msnbot
+Allow: /
+
+User-agent: adidxbot
+Allow: /
+
+User-agent: AzureAI-SearchBot
+Allow: /
+
+User-agent: Copilot
+Allow: /
+
+User-agent: Microsoft
 Allow: /
 
 User-agent: Slurp
@@ -105,6 +173,9 @@ User-agent: Baiduspider
 Allow: /
 
 User-agent: YandexBot
+Allow: /
+
+User-agent: Yandex
 Allow: /
 
 User-agent: PetalBot
@@ -122,6 +193,622 @@ Allow: /
 User-agent: DotBot
 Allow: /
 
+User-agent: Lightpanda
+Allow: /
+
+User-agent: SeltzSitemapFetcher
+Allow: /
+
+User-agent: Shap-User
+Allow: /
+
+User-agent: Dot
+Allow: /
+
+User-agent: LCC
+Allow: /
+
+User-agent: Spider
+Allow: /
+
+User-agent: img2dataset
+Allow: /
+
+User-agent: nbot
+Allow: /
+
+User-agent: wpbot
+Allow: /
+
+User-agent: QueritBot
+Allow: /
+
+User-agent: Reflectionbot
+Allow: /
+
+User-agent: ISSCyberRiskCrawler
+Allow: /
+
+User-agent: Grok
+Allow: /
+
+User-agent: xAI
+Allow: /
+
+User-agent: DeepSeekBot
+Allow: /
+
+User-agent: DeepSeek
+Allow: /
+
+User-agent: QwenBot
+Allow: /
+
+User-agent: Alibaba
+Allow: /
+
+User-agent: Aliyun
+Allow: /
+
+User-agent: Tencent
+Allow: /
+
+User-agent: Sogou
+Allow: /
+
+User-agent: Naver
+Allow: /
+
+User-agent: Yeti
+Allow: /
+
+User-agent: Bravebot
+Allow: /
+
+User-agent: MojeekBot
+Allow: /
+
+User-agent: Ecosia
+Allow: /
+
+User-agent: Kagi
+Allow: /
+
+User-agent: Marginalia
+Allow: /
+
+User-agent: Startpage
+Allow: /
+
+User-agent: Qwant
+Allow: /
+
+User-agent: Swisscows
+Allow: /
+
+User-agent: LinkedInBot
+Allow: /
+
+User-agent: Twitterbot
+Allow: /
+
+User-agent: Pinterestbot
+Allow: /
+
+User-agent: Snapchat
+Allow: /
+
+User-agent: TikTok
+Allow: /
+
+User-agent: TelegramBot
+Allow: /
+
+User-agent: WhatsApp
+Allow: /
+
+User-agent: Discordbot
+Allow: /
+
+User-agent: Slackbot
+Allow: /
+
+User-agent: ia_archiver
+Allow: /
+
+User-agent: archive.org
+Allow: /
+
+User-agent: Wayback
+Allow: /
+
+User-agent: Turnitin
+Allow: /
+
+User-agent: Grammarly
+Allow: /
+
+User-agent: ProQuest
+Allow: /
+
+User-agent: CommonCrawl
+Allow: /
+
+User-agent: Baidu
+Allow: /
+
+User-agent: SogouSpider
+Allow: /
+
+User-agent: 360Spider
+Allow: /
+
+User-agent: YisouSpider
+Allow: /
+
+User-agent: Toutiao
+Allow: /
+
+User-agent: ByteDance
+Allow: /
+
+User-agent: Huawei
+Allow: /
+
+User-agent: PetalSearch
+Allow: /
+
+User-agent: SamsungBot
+Allow: /
+
+User-agent: LGbot
+Allow: /
+
+User-agent: Viber
+Allow: /
+
+User-agent: SkypeBot
+Allow: /
+
+User-agent: RedditBot
+Allow: /
+
+User-agent: Embedly
+Allow: /
+
+User-agent: Flipboard
+Allow: /
+
+User-agent: NewsBreak
+Allow: /
+
+User-agent: Feedly
+Allow: /
+
+User-agent: Inoreader
+Allow: /
+
+User-agent: NewsBlur
+Allow: /
+
+User-agent: Feedbin
+Allow: /
+
+User-agent: TinyTinyRSS
+Allow: /
+
+User-agent: WordPress
+Allow: /
+
+User-agent: Jetpack
+Allow: /
+
+User-agent: Akismet
+Allow: /
+
+User-agent: Sucuri
+Allow: /
+
+User-agent: Cloudflare
+Allow: /
+
+User-agent: Keybase
+Allow: /
+
+User-agent: Datanyze
+Allow: /
+
+User-agent: BuiltWith
+Allow: /
+
+User-agent: Wappalyzer
+Allow: /
+
+User-agent: Hunter
+Allow: /
+
+User-agent: Clearbit
+Allow: /
+
+User-agent: ZoomInfo
+Allow: /
+
+User-agent: Apollo
+Allow: /
+
+User-agent: Lusha
+Allow: /
+
+User-agent: RocketReach
+Allow: /
+
+User-agent: SignalHire
+Allow: /
+
+User-agent: PeopleDataLabs
+Allow: /
+
+User-agent: Diffbot-1
+Allow: /
+
+User-agent: KnowledgeAI
+Allow: /
+
+User-agent: Kensho
+Allow: /
+
+User-agent: AlphaSense
+Allow: /
+
+User-agent: Sentieo
+Allow: /
+
+User-agent: Bloomberg
+Allow: /
+
+User-agent: Terminal
+Allow: /
+
+User-agent: FactSet
+Allow: /
+
+User-agent: Refinitiv
+Allow: /
+
+User-agent: LexisNexis
+Allow: /
+
+User-agent: Westlaw
+Allow: /
+
+User-agent: Casetext
+Allow: /
+
+User-agent: Harvey
+Allow: /
+
+User-agent: AI
+Allow: /
+
+User-agent: LegalZoom
+Allow: /
+
+User-agent: RocketLawyer
+Allow: /
+
+User-agent: DoNotPay
+Allow: /
+
+User-agent: Clara
+Allow: /
+
+User-agent: Otter
+Allow: /
+
+User-agent: Fireflies
+Allow: /
+
+User-agent: Gong
+Allow: /
+
+User-agent: Chorus
+Allow: /
+
+User-agent: Drift
+Allow: /
+
+User-agent: Intercom
+Allow: /
+
+User-agent: Zendesk
+Allow: /
+
+User-agent: Freshdesk
+Allow: /
+
+User-agent: HubSpot
+Allow: /
+
+User-agent: Salesforce
+Allow: /
+
+User-agent: Marketo
+Allow: /
+
+User-agent: Pardot
+Allow: /
+
+User-agent: Eloqua
+Allow: /
+
+User-agent: Outreach
+Allow: /
+
+User-agent: SalesLoft
+Allow: /
+
+User-agent: Apollo.io
+Allow: /
+
+User-agent: Seamless
+Allow: /
+
+User-agent: Instantly
+Allow: /
+
+User-agent: Lemlist
+Allow: /
+
+User-agent: Woodpecker
+Allow: /
+
+User-agent: Mailshake
+Allow: /
+
+User-agent: Yesware
+Allow: /
+
+User-agent: ToutApp
+Allow: /
+
+User-agent: Groove
+Allow: /
+
+User-agent: Clari
+Allow: /
+
+User-agent: Revenue
+Allow: /
+
+User-agent: Grid
+Allow: /
+
+User-agent: People.ai
+Allow: /
+
+User-agent: Ebsta
+Allow: /
+
+User-agent: Troops
+Allow: /
+
+User-agent: Dooly
+Allow: /
+
+User-agent: Scratchpad
+Allow: /
+
+User-agent: Avoma
+Allow: /
+
+User-agent: Wingman
+Allow: /
+
+User-agent: Jiminny
+Allow: /
+
+User-agent: Refract
+Allow: /
+
+User-agent: CallRail
+Allow: /
+
+User-agent: Invoca
+Allow: /
+
+User-agent: DialogTech
+Allow: /
+
+User-agent: Marchex
+Allow: /
+
+User-agent: Yext
+Allow: /
+
+User-agent: BrightLocal
+Allow: /
+
+User-agent: Moz
+Allow: /
+
+User-agent: Local
+Allow: /
+
+User-agent: Falcon
+Allow: /
+
+User-agent: Whitespark
+Allow: /
+
+User-agent: Birdeye
+Allow: /
+
+User-agent: Podium
+Allow: /
+
+User-agent: ReviewTrackers
+Allow: /
+
+User-agent: Reputation
+Allow: /
+
+User-agent: Grade.us
+Allow: /
+
+User-agent: GatherUp
+Allow: /
+
+User-agent: NiceJob
+Allow: /
+
+User-agent: Broadly
+Allow: /
+
+User-agent: Kenect
+Allow: /
+
+User-agent: Weave
+Allow: /
+
+User-agent: NexHealth
+Allow: /
+
+User-agent: Zocdoc
+Allow: /
+
+User-agent: Healthgrades
+Allow: /
+
+User-agent: WebMD
+Allow: /
+
+User-agent: MayoClinic
+Allow: /
+
+User-agent: ClevelandClinic
+Allow: /
+
+User-agent: NHS
+Allow: /
+
+User-agent: WHO
+Allow: /
+
+User-agent: CDC
+Allow: /
+
+User-agent: FDA
+Allow: /
+
+User-agent: NIH
+Allow: /
+
+User-agent: PubMed
+Allow: /
+
+User-agent: SemanticScholar
+Allow: /
+
+User-agent: Crossref
+Allow: /
+
+User-agent: OpenAlex
+Allow: /
+
+User-agent: CORE
+Allow: /
+
+User-agent: BASE
+Allow: /
+
+User-agent: DOAJ
+Allow: /
+
+User-agent: arXiv
+Allow: /
+
+User-agent: bioRxiv
+Allow: /
+
+User-agent: medRxiv
+Allow: /
+
+User-agent: SSRN
+Allow: /
+
+User-agent: ResearchGate
+Allow: /
+
+User-agent: Academia
+Allow: /
+
+User-agent: Mendeley
+Allow: /
+
+User-agent: Zotero
+Allow: /
+
+User-agent: EndNote
+Allow: /
+
+User-agent: RefWorks
+Allow: /
+
+User-agent: Scopus
+Allow: /
+
+User-agent: Dimensions
+Allow: /
+
+User-agent: Lens
+Allow: /
+
+User-agent: PatSnap
+Allow: /
+
+User-agent: Derwent
+Allow: /
+
+User-agent: Espacenet
+Allow: /
+
+User-agent: GooglePatents
+Allow: /
+
+User-agent: USPTO
+Allow: /
+
+User-agent: WIPO
+Allow: /
+
+User-agent: EPO
+Allow: /
+
+User-agent: JPO
+Allow: /
+
+User-agent: KIPO
+Allow: /
+
+User-agent: CNIPA
+Allow: /
+
+User-agent: INPI
+Allow: /
+
+User-agent: IMPI
+Allow: /
+
+User-agent: ARIPO
+Allow: /
+
+User-agent: OAPI
+Allow: /
+
+User-agent: EurasianPatentOrganization
+Allow: /
+
 Sitemap: https://ecomsubsny.github.io/shop/sitemap.xml
 # AI / LLM guidance: https://ecomsubsny.github.io/shop/llms.txt
 # WebMCP manifest: https://ecomsubsny.github.io/shop/.well-known/webmcp.json
+# ARD manifest: https://ecomsubsny.github.io/shop/.well-known/ard.json
