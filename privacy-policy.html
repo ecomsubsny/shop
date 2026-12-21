@@ -33,100 +33,295 @@
   <meta name="robots" content="index, follow">
   <script type="application/ld+json">
 {
-  "@context": "https://schema.org",
-  "@graph": [
-    {
-      "@type": "Organization",
-      "@id": "https://ecomsubsny.github.io/shop/#organization",
-      "name": "NYC Balloon Shop",
-      "url": "https://ecomsubsny.github.io/shop/",
-      "logo": "https://ecomsubsny.github.io/shop/images/logo.png",
-      "email": "nycballoonshop@gmail.com",
-      "telephone": "+1-212-300-3597",
-      "contactPoint": {
-        "@type": "ContactPoint",
-        "telephone": "+1-212-300-3597",
-        "email": "nycballoonshop@gmail.com",
-        "contactType": "customer service",
-        "areaServed": "US",
-        "availableLanguage": "English"
-      }
-    },
-    {
-      "@type": "WebSite",
-      "@id": "https://ecomsubsny.github.io/shop/#website",
-      "url": "https://ecomsubsny.github.io/shop/",
-      "name": "NYC Balloon Shop",
-      "publisher": {
-        "@id": "https://ecomsubsny.github.io/shop/#organization"
+ "@context": "https://schema.org",
+ "@graph": [
+  {
+   "@type": "Organization",
+   "@id": "https://ecomsubsny.github.io/shop/#organization",
+   "name": "NYC Balloon Shop",
+   "url": "https://ecomsubsny.github.io/shop/",
+   "logo": {
+    "@type": "ImageObject",
+    "url": "https://ecomsubsny.github.io/shop/images/logo.png",
+    "width": 493,
+    "height": 185
+   },
+   "email": "nycballoonshop@gmail.com",
+   "telephone": "+1-212-300-3597",
+   "foundingDate": "2023",
+   "founder": {
+    "@type": "Person",
+    "name": "Daniel"
+   },
+   "contactPoint": {
+    "@type": "ContactPoint",
+    "telephone": "+1-212-300-3597",
+    "email": "nycballoonshop@gmail.com",
+    "contactType": "customer service",
+    "areaServed": "US",
+    "availableLanguage": "English",
+    "hoursAvailable": {
+     "@type": "OpeningHoursSpecification",
+     "dayOfWeek": [
+      "Monday",
+      "Tuesday",
+      "Wednesday",
+      "Thursday",
+      "Friday",
+      "Saturday",
+      "Sunday"
+     ],
+     "opens": "00:00",
+     "closes": "23:59"
+    }
+   }
+  },
+  {
+   "@type": "LocalBusiness",
+   "@id": "https://ecomsubsny.github.io/shop/#business",
+   "name": "NYC Balloon Shop",
+   "url": "https://ecomsubsny.github.io/shop/",
+   "description": "Balloon delivery and event balloon decoration in Manhattan, New York City. Online orders and delivery only, with no walk-in store.",
+   "image": "https://ecomsubsny.github.io/shop/images/hero-arch.jpg",
+   "logo": "https://ecomsubsny.github.io/shop/images/logo.png",
+   "telephone": "+1-212-300-3597",
+   "email": "nycballoonshop@gmail.com",
+   "priceRange": "$45 - $600",
+   "currenciesAccepted": "USD",
+   "address": {
+    "@type": "PostalAddress",
+    "addressLocality": "New York",
+    "addressRegion": "NY",
+    "addressCountry": "US"
+   },
+   "areaServed": {
+    "@type": "City",
+    "name": "Manhattan",
+    "containedInPlace": {
+     "@type": "City",
+     "name": "New York",
+     "containedInPlace": {
+      "@type": "State",
+      "name": "New York"
+     }
+    }
+   },
+   "foundingDate": "2023",
+   "founder": {
+    "@type": "Person",
+    "name": "Daniel"
+   },
+   "parentOrganization": {
+    "@id": "https://ecomsubsny.github.io/shop/#organization"
+   },
+   "openingHoursSpecification": {
+    "@type": "OpeningHoursSpecification",
+    "dayOfWeek": [
+     "Monday",
+     "Tuesday",
+     "Wednesday",
+     "Thursday",
+     "Friday",
+     "Saturday",
+     "Sunday"
+    ],
+    "opens": "00:00",
+    "closes": "23:59"
+   },
+   "knowsAbout": [
+    "Balloon delivery",
+    "Balloon bouquets",
+    "Balloon arches",
+    "Balloon garlands",
+    "Balloon columns",
+    "Event balloon decoration",
+    "Custom printed balloons"
+   ],
+   "hasOfferCatalog": {
+    "@type": "OfferCatalog",
+    "@id": "https://ecomsubsny.github.io/shop/#price-list",
+    "name": "NYC Balloon Shop Manhattan price list",
+    "itemListElement": [
+     {
+      "@type": "Offer",
+      "itemOffered": {
+       "@type": "Service",
+       "name": "Personalized balloon bouquet"
       },
-      "inLanguage": "en-US"
-    },
-    {
-      "@type": "LocalBusiness",
-      "@id": "https://ecomsubsny.github.io/shop/#business",
-      "name": "NYC Balloon Shop",
-      "url": "https://ecomsubsny.github.io/shop/",
-      "logo": "https://ecomsubsny.github.io/shop/images/logo.png",
-      "image": "https://ecomsubsny.github.io/shop/images/hero-arch.jpg",
-      "description": "Online-only balloon delivery and event decoration service for Manhattan, New York City (no walk-in store).",
-      "telephone": "+1-212-300-3597",
-      "email": "nycballoonshop@gmail.com",
-      "address": {
-        "@type": "PostalAddress",
-        "addressLocality": "New York",
-        "addressRegion": "NY",
-        "addressCountry": "US"
-      },
+      "priceCurrency": "USD",
       "areaServed": {
+       "@type": "City",
+       "name": "Manhattan",
+       "containedInPlace": {
         "@type": "City",
-        "name": "Manhattan, New York City"
+        "name": "New York",
+        "containedInPlace": {
+         "@type": "State",
+         "name": "New York"
+        }
+       }
       },
-      "priceRange": "$45-$600",
-      "currenciesAccepted": "USD",
-      "parentOrganization": {
-        "@id": "https://ecomsubsny.github.io/shop/#organization"
-      }
+      "url": "https://ecomsubsny.github.io/shop/balloon-bouquet-delivery-nyc",
+      "price": "175",
+      "description": "Delivery included in Manhattan in the standard 11 AM to 5 PM window."
+     },
+     {
+      "@type": "Offer",
+      "itemOffered": {
+       "@type": "Service",
+       "name": "Balloon column"
+      },
+      "priceCurrency": "USD",
+      "areaServed": {
+       "@type": "City",
+       "name": "Manhattan",
+       "containedInPlace": {
+        "@type": "City",
+        "name": "New York",
+        "containedInPlace": {
+         "@type": "State",
+         "name": "New York"
+        }
+       }
+      },
+      "url": "https://ecomsubsny.github.io/shop/balloon-columns-nyc",
+      "price": "250",
+      "description": "Delivery included in Manhattan."
+     },
+     {
+      "@type": "Offer",
+      "itemOffered": {
+       "@type": "Service",
+       "name": "Balloon arch"
+      },
+      "priceCurrency": "USD",
+      "areaServed": {
+       "@type": "City",
+       "name": "Manhattan",
+       "containedInPlace": {
+        "@type": "City",
+        "name": "New York",
+        "containedInPlace": {
+         "@type": "State",
+         "name": "New York"
+        }
+       }
+      },
+      "url": "https://ecomsubsny.github.io/shop/balloon-arch-nyc",
+      "priceSpecification": {
+       "@type": "PriceSpecification",
+       "priceCurrency": "USD",
+       "minPrice": "500",
+       "maxPrice": "600"
+      },
+      "description": "$500, $550 or $600 by style, delivery included in Manhattan."
+     },
+     {
+      "@type": "Offer",
+      "itemOffered": {
+       "@type": "Service",
+       "name": "Floor balloon bouquet"
+      },
+      "priceCurrency": "USD",
+      "areaServed": {
+       "@type": "City",
+       "name": "Manhattan",
+       "containedInPlace": {
+        "@type": "City",
+        "name": "New York",
+        "containedInPlace": {
+         "@type": "State",
+         "name": "New York"
+        }
+       }
+      },
+      "priceSpecification": {
+       "@type": "PriceSpecification",
+       "priceCurrency": "USD",
+       "minPrice": "95"
+      },
+      "description": "From $95, plus delivery."
+     },
+     {
+      "@type": "Offer",
+      "itemOffered": {
+       "@type": "Service",
+       "name": "Table balloon bouquet"
+      },
+      "priceCurrency": "USD",
+      "areaServed": {
+       "@type": "City",
+       "name": "Manhattan",
+       "containedInPlace": {
+        "@type": "City",
+        "name": "New York",
+        "containedInPlace": {
+         "@type": "State",
+         "name": "New York"
+        }
+       }
+      },
+      "price": "45",
+      "description": "$45 each, minimum 6, plus delivery."
+     }
+    ]
+   }
+  },
+  {
+   "@type": "WebSite",
+   "@id": "https://ecomsubsny.github.io/shop/#website",
+   "url": "https://ecomsubsny.github.io/shop/",
+   "name": "NYC Balloon Shop",
+   "publisher": {
+    "@id": "https://ecomsubsny.github.io/shop/#organization"
+   },
+   "inLanguage": "en-US"
+  },
+  {
+   "@type": "WebPage",
+   "@id": "https://ecomsubsny.github.io/shop/privacy-policy#webpage",
+   "url": "https://ecomsubsny.github.io/shop/privacy-policy",
+   "name": "Privacy Policy | NYC Balloon Shop",
+   "description": "Privacy Policy for NYC Balloon Shop: what details we collect through our inquiry form, calls and emails, how we use them, and how to ask for deletion.",
+   "isPartOf": {
+    "@id": "https://ecomsubsny.github.io/shop/#website"
+   },
+   "about": {
+    "@id": "https://ecomsubsny.github.io/shop/#business"
+   },
+   "publisher": {
+    "@id": "https://ecomsubsny.github.io/shop/#organization"
+   },
+   "inLanguage": "en-US",
+   "primaryImageOfPage": {
+    "@type": "ImageObject",
+    "url": "https://ecomsubsny.github.io/shop/images/hero-arch.jpg"
+   },
+   "image": "https://ecomsubsny.github.io/shop/images/hero-arch.jpg",
+   "dateModified": "2026-12-20",
+   "breadcrumb": {
+    "@id": "https://ecomsubsny.github.io/shop/privacy-policy#breadcrumb"
+   }
+  },
+  {
+   "@type": "BreadcrumbList",
+   "@id": "https://ecomsubsny.github.io/shop/privacy-policy#breadcrumb",
+   "itemListElement": [
+    {
+     "@type": "ListItem",
+     "position": 1,
+     "name": "Home",
+     "item": "https://ecomsubsny.github.io/shop/"
     },
     {
-      "@type": "WebPage",
-      "@id": "https://ecomsubsny.github.io/shop/privacy-policy#webpage",
-      "url": "https://ecomsubsny.github.io/shop/privacy-policy",
-      "name": "Privacy Policy | NYC Balloon Shop",
-      "description": "Privacy Policy for NYC Balloon Shop: what details we collect through our inquiry form, calls and emails, how we use them, and how to ask for deletion.",
-      "isPartOf": {
-        "@id": "https://ecomsubsny.github.io/shop/#website"
-      },
-      "about": {
-        "@id": "https://ecomsubsny.github.io/shop/#business"
-      },
-      "inLanguage": "en-US",
-      "primaryImageOfPage": {
-        "@type": "ImageObject",
-        "contentUrl": "https://ecomsubsny.github.io/shop/images/hero-arch.jpg"
-      }
+     "@type": "ListItem",
+     "position": 2,
+     "name": "Privacy Policy",
+     "item": "https://ecomsubsny.github.io/shop/privacy-policy"
     }
-  ]
-}
-  </script>
-  <script type="application/ld+json">
-{
-  "@context": "https://schema.org",
-  "@type": "BreadcrumbList",
-  "itemListElement": [
-    {
-      "@type": "ListItem",
-      "position": 1,
-      "name": "Home",
-      "item": "https://ecomsubsny.github.io/shop/"
-    },
-    {
-      "@type": "ListItem",
-      "position": 2,
-      "name": "Privacy Policy",
-      "item": "https://ecomsubsny.github.io/shop/privacy-policy"
-    }
-  ]
+   ]
+  }
+ ]
 }
   </script>
 </head>
@@ -146,7 +341,7 @@
 <!-- ===== HEADER / NAV ===== -->
 <header class="header">
   <div class="container header-inner">
-    <a href="./" class="logo" aria-label="NYC Balloon Shop home" target="_blank" rel="noopener noreferrer"><img src="images/logo.png?v=2" alt="NYC Balloon Shop" width="493" height="185" class="logo-img"></a>
+    <a href="./" class="logo" aria-label="NYC Balloon Shop home" target="_blank" rel="noopener noreferrer"><img src="images/logo.avif?v=20261221a" alt="NYC Balloon Shop" width="493" height="185" class="logo-img"></a>
 
     <button class="menu-toggle" aria-label="Open menu" aria-expanded="false"><i class="fa-solid fa-bars"></i></button>
 
@@ -350,7 +545,7 @@
 <footer class="footer" id="contact">
   <div class="container footer-grid">
     <div class="footer-brand">
-      <a href="./" class="logo logo-light" aria-label="NYC Balloon Shop home" target="_blank" rel="noopener noreferrer"><img src="images/logo-light.png?v=2" alt="NYC Balloon Shop" width="493" height="185" class="logo-img"></a>
+      <a href="./" class="logo logo-light" aria-label="NYC Balloon Shop home" target="_blank" rel="noopener noreferrer"><img src="images/logo-light.avif?v=20261221a" alt="NYC Balloon Shop" width="493" height="185" class="logo-img"></a>
       <p>NYC Balloon Shop &ndash; Balloon Delivery &amp; Event Decoration<br>in New York City</p>
     </div>
 

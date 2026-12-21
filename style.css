@@ -71,7 +71,7 @@ ul { list-style: none; }
 
 /* ----- Hero ----- */
 .hero { position: relative; overflow: hidden; background: #f4f5f4; border-bottom: 1px solid var(--line); }
-.hero-bg { position: absolute; inset: 0; background: url("images/hero-bg.jpg") center / cover no-repeat; }
+.hero-bg { position: absolute; inset: 0; background: url("images/hero-bg.avif") center / cover no-repeat; }
 .hero-bg::after { content: ""; position: absolute; inset: 0; background: linear-gradient(90deg, rgba(255,255,255,.97) 0%, rgba(255,255,255,.93) 26%, rgba(255,255,255,.55) 40%, rgba(255,255,255,0) 55%, rgba(255,255,255,0) 100%); }
 .hero-inner { position: relative; display: grid; grid-template-columns: 34% 1fr 30%; align-items: stretch; min-height: 420px; }
 .hero-text { padding: 34px 0 30px 18px; position: relative; z-index: 2; align-self: center; }
